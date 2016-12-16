@@ -11,6 +11,9 @@
 - Dynamic Programming
 - Depth-first Search
 - Breadth-first Search
+- Math
+- Graph
+- Trie
 
 ##### Companies
 - Facebook
