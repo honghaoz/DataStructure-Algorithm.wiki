@@ -233,6 +233,57 @@ class Solution {
 }
 ```
 
+```objective-c
+#import <Foundation/Foundation.h>
+#import <stdio.h>
+
+@interface Solution: NSObject
+  
++ (NSInteger)majorityElement:(NSArray *)nums;
+
+@end
+
+@implementation Solution
+  
++ (NSInteger)majorityElement:(NSArray *)nums
+{
+    if (nums.count == 0) {
+        return 0;
+    }
+    
+    NSInteger count = 1;
+    NSInteger major = [nums[0] integerValue];
+    
+    for (int i = 1; i < nums.count; i++) {
+        if ([nums[i] integerValue] == major) {
+            count += 1;
+        }
+        else {
+            count -= 1;
+        }
+        
+        if (count == 0) {
+            major = [nums[i] integerValue];
+            count = 1;
+        }
+    }
+    
+    return major;
+}
+
+@end
+
+
+int main (int argc, const char * argv[])
+{
+    @autoreleasepool {
+        NSArray *nums = @[@1, @2, @2, @2, @6, @8];
+        NSInteger res = [Solution majorityElement:nums];
+        NSLog(@"%@", [NSString stringWithFormat:@"%ld", (long)res]);
+    }
+}
+```
+
 ***
 #### [Majority Element II](https://leetcode.com/problems/majority-element-ii/)
 #### [Intersection of Two Arrays](https://leetcode.com/problems/intersection-of-two-arrays/)
