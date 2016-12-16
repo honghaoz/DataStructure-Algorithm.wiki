@@ -1,1 +1,1 @@
-Welcome to the CrackingTheCodingInterview wiki!
+# 准备的过程就是学习的过程
