@@ -1,9 +1,9 @@
-## Array [23/30]
+## Array [24/30]
  # | ✥ | Title | Difficulty | Time | Space |
 :-:|:-:| :---- | :--------: | :--: | :---: |
 1 | ✅ | [Summary Ranges](#summary-ranges) | Medium | O(n) | O(n)
 2 | ✅ | [Majority Element](#majority-element)| Easy | O(n) | O(1)
-3 | ❌ | [Majority Element II](#majority-element-ii)| Easy | O(n) | O(1)
+3 | ✅ | [Majority Element II](#majority-element-ii)| Easy | O(n) | O(1)
 4 | ✅ | [Intersection of Two Arrays](#intersection-of-two-arrays)| Easy | O(n) | O(n)
 5 | ✅ | [Intersection of Two Arrays II](#intersection-of-two-arrays-ii) | Easy| O(nlogn)| O(n)
 6 | ✅ | [Contains Duplicate](#contains-duplicate)| Easy | O(n) | O(n)
