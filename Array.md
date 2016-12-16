@@ -34,6 +34,40 @@
 
 
 #### [Summary Ranges](https://leetcode.com/problems/summary-ranges/)
+```swift
+class Solution {
+    func summaryRanges(_ nums: [Int]) -> [String] {
+        guard nums.count > 1 else { return nums.map { return "\($0)" } }
+        
+        let separator = nums[0] - 1
+        var processedNums: [Int] = []
+        for num in nums {
+            if let lastNum = processedNums.last {
+                if num - lastNum > 1 {
+                    processedNums.append(separator)
+                }
+                processedNums.append(num)
+            } else {
+                processedNums.append(num)
+            }
+        }
+        
+        let segments = processedNums.split(separator: separator)
+        return segments.map { segment -> String in
+            guard let first = segment.first, let last = segment.last else {
+                return ""
+            }
+            
+            if first == last {
+                return "\(first)"
+            } else {
+                return "\(first)->\(last)"
+            }
+        }
+    }
+}
+```
+
 #### [Majority Element](https://leetcode.com/problems/majority-element/)
 #### [Majority Element II](https://leetcode.com/problems/majority-element-ii/)
 #### [Intersection of Two Arrays](https://leetcode.com/problems/intersection-of-two-arrays/)
