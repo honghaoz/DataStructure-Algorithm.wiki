@@ -417,77 +417,265 @@ class Solution {
 *****************************************************************************************************************
 #### [Intersection of Two Arrays II](https://leetcode.com/problems/intersection-of-two-arrays-ii/)
 
+<details><summary>Iterate two arrays, remove both if equal</summary><p>
+```swift
+class Solution {
+    func intersect(_ nums1: [Int], _ nums2: [Int]) -> [Int] {
+        var mutableNums1 = nums1
+		var mutableNums2 = nums2
+		var results: [Int] = []
+		
+		var i = 0
+		while i < mutableNums1.count {
+			for j in 0 ..< mutableNums2.count {
+				if mutableNums1[i] == mutableNums2[j] {
+					results.append(mutableNums1[i])
+					mutableNums1.remove(at: i)
+					mutableNums2.remove(at: j)
+					i -= 1
+					break
+				}
+			}
+			i += 1
+		}
+		
+		return results
+    }
+}
+```
+</p></details>
+
+<details><summary>Sort then use two pointers to check</summary><p>
+```swift
+class Solution {
+    func intersect(_ nums1: [Int], _ nums2: [Int]) -> [Int] {
+        var res = [Int]()
+        
+        if nums1.count == 0 || nums2.count == 0 {
+            return res
+        }
+        
+        let nums1 = nums1.sorted()
+        let nums2 = nums2.sorted()
+        
+        var i = 0
+        var j = 0
+        while i < nums1.count && j < nums2.count {
+            if nums1[i] < nums2[j] {
+                i += 1
+            }
+            else if nums1[i] > nums2[j] {
+                j += 1
+            }
+            else {
+                res.append(nums1[i])
+                i += 1
+                j += 1
+            }
+        }
+        
+        return res
+    }
+}
+```
+</p></details>
+
 *****************************************************************************************************************
 #### [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/)
+
+<details><summary>Solution Summary</summary><p>
+```swift
+```
+</p></details>
 
 *****************************************************************************************************************
 #### [Contains Duplicate II](https://leetcode.com/problems/contains-duplicate-ii/)
 
+<details><summary>Solution Summary</summary><p>
+```swift
+```
+</p></details>
+
 *****************************************************************************************************************
 #### [Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/)
+
+<details><summary>Solution Summary</summary><p>
+```swift
+```
+</p></details>
 
 *****************************************************************************************************************
 #### [Remove Duplicates from Sorted Array II](https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/)
 
+<details><summary>Solution Summary</summary><p>
+```swift
+```
+</p></details>
+
 *****************************************************************************************************************
 #### [Move Zeroes](https://leetcode.com/problems/move-zeroes/)
+
+<details><summary>Solution Summary</summary><p>
+```swift
+```
+</p></details>
 
 *****************************************************************************************************************
 #### [Remove Element](https://leetcode.com/problems/remove-element/)
 
+<details><summary>Solution Summary</summary><p>
+```swift
+```
+</p></details>
+
 *****************************************************************************************************************
 #### [Two Sum](https://leetcode.com/problems/two-sum/)
+
+<details><summary>Solution Summary</summary><p>
+```swift
+```
+</p></details>
 
 *****************************************************************************************************************
 #### [3Sum](https://leetcode.com/problems/3sum/)
 
+<details><summary>Solution Summary</summary><p>
+```swift
+```
+</p></details>
+
 *****************************************************************************************************************
 #### [3Sum Closest](https://leetcode.com/problems/3sum-closest/)
+
+<details><summary>Solution Summary</summary><p>
+```swift
+```
+</p></details>
 
 *****************************************************************************************************************
 #### [4Sum](https://leetcode.com/problems/4sum/)
 
+<details><summary>Solution Summary</summary><p>
+```swift
+```
+</p></details>
+
 *****************************************************************************************************************
 #### [Shortest Word Distance](https://leetcode.com/problems/shortest-word-distance)
+
+<details><summary>Solution Summary</summary><p>
+```swift
+```
+</p></details>
 
 *****************************************************************************************************************
 #### [Shortest Word Distance II](https://leetcode.com/problems/shortest-word-distance-ii)
 
+<details><summary>Solution Summary</summary><p>
+```swift
+```
+</p></details>
+
 *****************************************************************************************************************
 #### [Shortest Word Distance III](https://leetcode.com/problems/shortest-word-distance-iii)
+
+<details><summary>Solution Summary</summary><p>
+```swift
+```
+</p></details>
 
 *****************************************************************************************************************
 #### [Maximum Size Subarray Sum Equals k](https://leetcode.com/problems/maximum-size-subarray-sum-equals-k/)
 
+<details><summary>Solution Summary</summary><p>
+```swift
+```
+</p></details>
+
 *****************************************************************************************************************
 #### [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/)
+
+<details><summary>Solution Summary</summary><p>
+```swift
+```
+</p></details>
 
 *****************************************************************************************************************
 #### [Rotate Array](https://leetcode.com/problems/rotate-array/)
 
+<details><summary>Solution Summary</summary><p>
+```swift
+```
+</p></details>
+
 *****************************************************************************************************************
 #### [Rotate Image](https://leetcode.com/problems/rotate-image/)
+
+<details><summary>Solution Summary</summary><p>
+```swift
+```
+</p></details>
 
 *****************************************************************************************************************
 #### [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/)
 
+<details><summary>Solution Summary</summary><p>
+```swift
+```
+</p></details>
+
 *****************************************************************************************************************
 #### [Spiral Matrix II](https://leetcode.com/problems/spiral-matrix-ii/)
+
+<details><summary>Solution Summary</summary><p>
+```swift
+```
+</p></details>
 
 *****************************************************************************************************************
 #### [Valid Sudoku](https://leetcode.com/problems/valid-sudoku/)
 
+<details><summary>Solution Summary</summary><p>
+```swift
+```
+</p></details>
+
 *****************************************************************************************************************
 #### [Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/)
+
+<details><summary>Solution Summary</summary><p>
+```swift
+```
+</p></details>
 
 *****************************************************************************************************************
 #### [Next Permutation](https://leetcode.com/problems/next-permutation/)
 
+<details><summary>Solution Summary</summary><p>
+```swift
+```
+</p></details>
+
 *****************************************************************************************************************
 #### [Gas Station](https://leetcode.com/problems/gas-station/)
+
+<details><summary>Solution Summary</summary><p>
+```swift
+```
+</p></details>
 
 *****************************************************************************************************************
 #### [Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/)
 
+<details><summary>Solution Summary</summary><p>
+```swift
+```
+</p></details>
+
 *****************************************************************************************************************
 #### [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/)
+
+<details><summary>Solution Summary</summary><p>
+```swift
+```
+</p></details>
