@@ -32,7 +32,7 @@
 29 | ✅ | [Sliding Window Maximum](#sliding-window-maximum)| Hard| O(n)| O(n)|
 30 | ✅ | [Longest Consecutive Sequence](#longest-consecutive-sequence)| Hard| O(n)| O(n)|
 
-
+***
 #### [Summary Ranges](https://leetcode.com/problems/summary-ranges/)
 - 传统方法，从左到右scan，
 ```swift
@@ -115,7 +115,7 @@ class Solution {
     }
 }
 ```
-
+***
 #### [Majority Element](https://leetcode.com/problems/majority-element/)
 #### [Majority Element II](https://leetcode.com/problems/majority-element-ii/)
 #### [Intersection of Two Arrays](https://leetcode.com/problems/intersection-of-two-arrays/)
