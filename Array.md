@@ -179,6 +179,28 @@ class Solution {
 ```
 ***
 #### [Majority Element](https://leetcode.com/problems/majority-element/)
+```swift
+class Solution {
+    func majorityElement(_ nums: [Int]) -> Int {
+        var numCount: [Int : Int] = [:]
+        var major: Int = nums[0]
+        nums.forEach {
+            if let count = numCount[$0] {
+                numCount[$0] = count + 1
+                if count + 1 > nums.count / 2 {
+                    major = $0
+                }
+            } else {
+                numCount[$0] = 1
+            }
+        }
+        
+        return major
+    }
+}
+```
+
+***
 #### [Majority Element II](https://leetcode.com/problems/majority-element-ii/)
 #### [Intersection of Two Arrays](https://leetcode.com/problems/intersection-of-two-arrays/)
 #### [Intersection of Two Arrays II](https://leetcode.com/problems/intersection-of-two-arrays-ii/)
