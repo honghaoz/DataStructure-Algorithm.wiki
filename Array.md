@@ -177,6 +177,7 @@ class Solution {
     }
 }
 ```
+
 ***
 #### [Majority Element](https://leetcode.com/problems/majority-element/)
 
@@ -194,6 +195,36 @@ class Solution {
                 }
             } else {
                 numCount[$0] = 1
+            }
+        }
+        
+        return major
+    }
+}
+```
+
+- A better solution, just use a count
+```swift
+class Solution {
+    func majorityElement(_ nums: [Int]) -> Int {
+        if nums.count == 0 {
+            // never goes here
+            return 0
+        }
+        
+        var count = 1
+        var major = nums[0]
+        
+        for i in 1..<nums.count {
+            if nums[i] == major {
+                count += 1
+            } else {
+                count -= 1
+            }
+            
+            if count == 0 {
+                major = nums[i]
+                count = 1
             }
         }
         
