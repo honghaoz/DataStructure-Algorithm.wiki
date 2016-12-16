@@ -26,7 +26,7 @@
 19 | ✅ | [Spiral Matrix](#spiral-matrix)| Medium| O(n^2)| O(1)|
 20 | ✅ | [Spiral Matrix II](#spiral-matrix-ii)| Medium| O(n^2)| O(1)|
 21 | ✅ | [Valid Sudoku](#valid-sudoku)| Easy| O(n^2)| O(n)|
--- | ❌ | [Set Matrix Zero](#set-matrix-zero) | Medium | O(n^2) | O(1)
+-- | ❌ | [Set Matrix Zeroes](#set-matrix-zeroes) | Medium | O(n^2) | O(1)
 -- | ❌ | [Next Permutation](#next-permutation) | Medium | O(n) | O(1)
 -- | ❌ | [Gas Station](#gas-station) | Medium | O(n) | O(1)
 22 | ✅ | [Sliding Window Maximum](#sliding-window-maximum)| Hard| O(n)| O(n)|
@@ -58,7 +58,7 @@
 #### [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/)
 #### [Spiral Matrix II](https://leetcode.com/problems/spiral-matrix-ii/)
 #### [Valid Sudoku](https://leetcode.com/problems/valid-sudoku/)
-#### [Set Matrix Zero](https://leetcode.com/problems/set-matrix-zero/)
+#### [Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/)
 #### [Next Permutation](https://leetcode.com/problems/next-permutation/)
 #### [Gas Station](https://leetcode.com/problems/gas-station/)
 #### [Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/)
