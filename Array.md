@@ -17,9 +17,9 @@
 13 | ✅ | [3Sum](#3sum)| Medium
 14 | ✅ | [3Sum Closest](#3sum-closest)| Medium
 15 | ✅ | [4Sum](#4sum)| Medium
-16 | ❌ | [Shortest Word Distance](#shortest-word-distance) | Easy
-17 | ❌ | [Shortest Word Distance II](#shortest-word-distance-ii) | - 
-18 | ❌ | [Shortest Word Distance III](#shortest-word-distance-iii) | -
+16 | ⛔️ | [Shortest Word Distance](#shortest-word-distance) | Easy
+17 | ⛔️ | [Shortest Word Distance II](#shortest-word-distance-ii) | - 
+18 | ⛔️ | [Shortest Word Distance III](#shortest-word-distance-iii) | -
 19 | ✅ | [Maximum Size Subarray Sum Equals k](#maximum-size-subarray-sum-equals-k)| Easy
 20 | ✅ | [Product of Array Except Self](#product-of-array-except-self)| Medium
 21 | ✅ | [Rotate Array](#rotate-array)| Easy
@@ -27,9 +27,9 @@
 23 | ✅ | [Spiral Matrix](#spiral-matrix)| Medium
 24 | ✅ | [Spiral Matrix II](#spiral-matrix-ii)| Medium
 25 | ✅ | [Valid Sudoku](#valid-sudoku)| Easy
-26 | ❌ | [Set Matrix Zeroes](#set-matrix-zeroes) | Medium
-27 | ❌ | [Next Permutation](#next-permutation) | Medium
-28 | ❌ | [Gas Station](#gas-station) | Medium
+26 | ⛔️ | [Set Matrix Zeroes](#set-matrix-zeroes) | Medium
+27 | ⛔️ | [Next Permutation](#next-permutation) | Medium
+28 | ⛔️ | [Gas Station](#gas-station) | Medium
 29 | ✅ | [Sliding Window Maximum](#sliding-window-maximum)| Hard
 30 | ✅ | [Longest Consecutive Sequence](#longest-consecutive-sequence)| Hard
 
