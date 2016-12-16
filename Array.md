@@ -1,8 +1,5 @@
 ## Array [24/30]
 
-
-
-
  # | ✥ | Title | Difficulty | Time | Space |
 :-:|:-:| :---- | :--------: | :--: | :---: |
 1 | ✅ | [Summary Ranges](#summary-ranges) | Medium | O(n) | O(n)
@@ -318,7 +315,7 @@ int main (int argc, const char * argv[])
 *****************************************************************************************************************
 #### [Majority Element II](https://leetcode.com/problems/majority-element-ii/)
 
-<details><summary>Use Count</summary><p>
+<details><summary>Use 2 Count</summary><p>
 ```swift
 // Since there are at most 2 major elements, use two `count`s and `major`s to record majors, and needs to verify those potential majors are actually majors. 
 class Solution {
