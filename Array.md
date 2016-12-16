@@ -375,6 +375,44 @@ class Solution {
 
 *****************************************************************************************************************
 #### [Intersection of Two Arrays](https://leetcode.com/problems/intersection-of-two-arrays/)
+> Given two arrays, write a function to compute their intersection.
+
+> Example:
+> Given nums1 = [1, 2, 2, 1], nums2 = [2, 2], return [2].
+
+> Note:
+> Each element in the result must be unique.
+> The result can be in any order.
+
+<details><summary>Use Set</summary><p>
+```swift
+class Solution {
+    func intersection(_ nums1: [Int], _ nums2: [Int]) -> [Int] {
+        var results = Set<Int>()
+		
+		for num1 in nums1 {
+			for num2 in nums2 {
+				if num1 == num2 {
+					results.insert(num1)
+				}
+			}
+		}
+		
+		return Array(results)
+    }
+}
+```
+</p></details>
+
+<details><summary>Set Intersection</summary><p>
+```swift
+class Solution {
+    func intersection(_ nums1: [Int], _ nums2: [Int]) -> [Int] {
+        return Array(Set<Int>(nums1).intersection(Set<Int>(nums2)))
+    }
+}
+```
+</p></details>
 
 *****************************************************************************************************************
 #### [Intersection of Two Arrays II](https://leetcode.com/problems/intersection-of-two-arrays-ii/)
