@@ -179,6 +179,8 @@ class Solution {
 ```
 ***
 #### [Majority Element](https://leetcode.com/problems/majority-element/)
+
+- Use a dictionary to record num frequency
 ```swift
 class Solution {
     func majorityElement(_ nums: [Int]) -> Int {
