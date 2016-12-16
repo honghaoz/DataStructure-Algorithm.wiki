@@ -20,9 +20,9 @@
 17 | ✅ | [Rotate Array](#rotate-array)| Easy| O(n)| O(1)|
 18 | ✅ | [Rotate Image](#rotate-image)| Medium| O(n^2)| O(1)|
 19 | ✅ | [Spiral Matrix](#spiral-matrix)| Medium| O(n^2)| O(1)|
-20 | ✅ | [Spiral Matrix II](#spiral-matrix)| Medium| O(n^2)| O(1)|
+20 | ✅ | [Spiral Matrix II](#spiral-matrix-ii)| Medium| O(n^2)| O(1)|
 21 | ✅ | [Valid Sudoku](#valid-sudoku)| Easy| O(n^2)| O(n)|
-22 | ✅ | [Sliding Window Maximum ](#sliding-window-maximum)| Hard| O(n)| O(n)|
+22 | ✅ | [Sliding Window Maximum](#sliding-window-maximum)| Hard| O(n)| O(n)|
 23 | ✅ | [Longest Consecutive Sequence](#longest-consecutive-sequence)| Hard| O(n)| O(n)|
 
 #### [Summary Ranges](https://leetcode.com/problems/summary-ranges/)
@@ -44,7 +44,7 @@
 #### [Rotate Array](https://leetcode.com/problems/rotate-array/)
 #### [Rotate Image](https://leetcode.com/problems/rotate-image/)
 #### [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/)
-#### [Spiral Matrix II](https://leetcode.com/problems/spiral-matrix/)
+#### [Spiral Matrix II](https://leetcode.com/problems/spiral-matrix-ii/)
 #### [Valid Sudoku](https://leetcode.com/problems/valid-sudoku/)
-#### [Sliding Window Maximum ](https://leetcode.com/problems/sliding-window-maximum/)
+#### [Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/)
 #### [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/)
