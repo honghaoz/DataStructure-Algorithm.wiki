@@ -225,6 +225,43 @@ class Solution {
     }
 }
 ```
+
+```objective-c
+#import <Foundation/Foundation.h>
+#import <stdio.h>
+
+@interface Solution: NSObject
++ (NSInteger)majorityElement:(NSArray *)nums;
+@end
+
+@implementation Solution
++ (NSInteger)majorityElement:(NSArray *)nums
+{
+	NSMutableDictionary *numsCount = [NSMutableDictionary new];
+	NSInteger major = [nums[0] integerValue];
+	
+	for (NSNumber *num in nums) {
+		numsCount[num] = ([numsCount objectForKey:num] == nil) ? @1 : @([numsCount[num] integerValue] + 1);
+		if ([numsCount[num] integerValue] > (nums.count / 2)) {
+			major = [num integerValue];
+			break;
+		}
+	}
+	
+	return major;
+}
+@end
+
+// Main
+int main(int argc, const char * argv[]) {
+	@autoreleasepool {
+		NSArray *nums = @[@1, @3, @3, @3, @5];
+		NSInteger res = [Solution majorityElement:nums];
+		NSLog(@"%@", [NSString stringWithFormat:@"%ld", (long)res]);
+	}
+	return 0;
+}
+```
 </p></details>
 
 <details><summary>Use Count</summary><p>
