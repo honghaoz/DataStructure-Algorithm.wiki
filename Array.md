@@ -318,7 +318,9 @@ int main (int argc, const char * argv[])
 *****************************************************************************************************************
 #### [Majority Element II](https://leetcode.com/problems/majority-element-ii/)
 
+<details><summary>Use Count</summary><p>
 ```swift
+// Since there are at most 2 major elements, use two `count`s and `major`s to record majors, and needs to verify those potential majors are actually majors. 
 class Solution {
     func majorityElement(_ nums: [Int]) -> [Int] {
         var count1 = 0
@@ -370,6 +372,8 @@ class Solution {
     }
 }
 ```
+</p></details>
+
 
 *****************************************************************************************************************
 #### [Intersection of Two Arrays](https://leetcode.com/problems/intersection-of-two-arrays/)
