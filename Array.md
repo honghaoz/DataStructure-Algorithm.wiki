@@ -34,6 +34,54 @@
 
 
 #### [Summary Ranges](https://leetcode.com/problems/summary-ranges/)
+- 传统方法，从左到右scan，
+```swift
+class Solution {
+    func summaryRanges(_ nums: [Int]) -> [String] {
+        var res: [String] = []
+        
+        if nums.count == 0 {
+            return res
+        }
+        
+        var start = 0
+        for i in 0..<nums.count {
+            if i == nums.count - 1 {
+                if start == i {
+                    res.append("\(nums[i])")
+                }
+                else {
+                    res.append("\(nums[start])->\(nums[i])")
+                }
+                break
+            }
+            
+            if nums[i + 1] - nums[i] == 1 {
+                continue
+            }
+            else {
+                if start == i {
+                    res.append("\(nums[i])")
+                }
+                else {
+                    res.append("\(nums[start])->\(nums[i])")
+                }
+                start = i + 1
+            }
+        }
+        
+        return res
+        
+        // [1] -> "1"
+        // [1,3] -> "1", "3"
+        // [1,2,3] -> "1->3"
+        // [1,2,3,5,6,9] -> "1->3", "5->6", "9"
+        //            s
+        //            i
+    }
+}
+```
+- 先go through numbers，插入separator，然后split by separator，then process each segment
 ```swift
 class Solution {
     func summaryRanges(_ nums: [Int]) -> [String] {
