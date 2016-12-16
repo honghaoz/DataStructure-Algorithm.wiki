@@ -96,40 +96,38 @@ class Solution {
   
 + (NSArray *)summaryRange:(NSArray *)nums
 {
-  NSMutableArray *res = [NSMutableArray new];
-  
-  if (nums.count == 0) {
-    return res;
-  }
-  
-  NSInteger start = 0;
-  for (NSInteger i = 0; i < nums.count; i++) {
-    if (i == nums.count - 1) {
-      if (start == i) {
-        [res addObject:[NSString stringWithFormat:@"%@", nums[i]]];
-      }
-      else
-      {
-        [res addObject:[NSString stringWithFormat:@"%@->%@", nums[start], nums[i]]];
-      }
-      break;
-    }
+    NSMutableArray *res = [NSMutableArray new];
     
-    if ([nums[i + 1] integerValue] - [nums[i] integerValue] == 1) {
-      continue;
+    if (nums.count == 0) {
+        return res;
     }
-    else {
-      if (start == i) {
-        [res addObject:[NSString stringWithFormat:@"%ld", (long)[nums[i] integerValue]]];
-      }
-      else {
-        [res addObject:[NSString stringWithFormat:@"%ld->%ld", (long)[nums[start] integerValue], (long)[nums[i] integerValue]]];
-      }
-      start = i + 1;
-    }
-  }
   
-  return res;
+    NSInteger start = 0;
+    for (NSInteger i = 0; i < nums.count; i++) {
+        if (i == nums.count - 1) {
+            if (start == i) {
+                [res addObject:[NSString stringWithFormat:@"%@", nums[i]]];
+            }
+            else {
+                [res addObject:[NSString stringWithFormat:@"%@->%@", nums[start], nums[i]]];
+            }
+            break;
+        }
+    
+        if ([nums[i + 1] integerValue] - [nums[i] integerValue] == 1) {
+            continue;
+        }
+        else {
+            if (start == i) {
+                [res addObject:[NSString stringWithFormat:@"%ld", (long)[nums[i] integerValue]]];
+            }
+            else {
+                [res addObject:[NSString stringWithFormat:@"%ld->%ld", (long)[nums[start] integerValue], (long)[nums[i] integerValue]]];
+            }
+            start = i + 1;
+        }
+    }
+    return res;
 }
 
 @end
@@ -137,11 +135,11 @@ class Solution {
 
 int main (int argc, const char * argv[])
 {
-  @autoreleasepool {
-    NSArray *nums = @[@1, @2, @3, @5, @6, @8];
-    NSArray *res = [Solution summaryRange:nums];
-    NSLog(@"%@", [NSString stringWithFormat:@"%@", res]);
-  }
+    @autoreleasepool {
+        NSArray *nums = @[@1, @2, @3, @5, @6, @8];
+        NSArray *res = [Solution summaryRange:nums];
+        NSLog(@"%@", [NSString stringWithFormat:@"%@", res]);
+    }
 }
 ```
 
