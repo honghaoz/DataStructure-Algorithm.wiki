@@ -1,4 +1,8 @@
 ## Array [24/30]
+
+
+
+
  # | ✥ | Title | Difficulty | Time | Space |
 :-:|:-:| :---- | :--------: | :--: | :---: |
 1 | ✅ | [Summary Ranges](#summary-ranges) | Medium | O(n) | O(n)
@@ -32,15 +36,17 @@
 29 | ✅ | [Sliding Window Maximum](#sliding-window-maximum)| Hard| O(n)| O(n)|
 30 | ✅ | [Longest Consecutive Sequence](#longest-consecutive-sequence)| Hard| O(n)| O(n)|
 
-***
+*****************************************************************************************************************
 #### [Summary Ranges](https://leetcode.com/problems/summary-ranges/)
 
 > Given a sorted integer array without duplicates, return the summary of its ranges.
 
 > For example, given [0,1,2,4,5,7], return ["0->2","4->5","7"].
 
-- 传统方法，从左到右scan，
+<details><summary>Straight forward method</summary><p>
+
 ```swift
+// Go through from left to right, if found any gaps (nums[i] - nums[i - 1] > 1), construct a string and append it to `res`
 class Solution {
     func summaryRanges(_ nums: [Int]) -> [String] {
         var res: [String] = []
@@ -49,8 +55,9 @@ class Solution {
             return res
         }
         
-        var start = 0
+        var start = 0 // last start index
         for i in 0..<nums.count {
+            // if i is the last index, process and break
             if i == nums.count - 1 {
                 if start == i {
                     res.append("\(nums[i])")
@@ -61,9 +68,11 @@ class Solution {
                 break
             }
             
+            // No gap, continue
             if nums[i + 1] - nums[i] == 1 {
                 continue
             }
+            // Process a new string and update start index
             else {
                 if start == i {
                     res.append("\(nums[i])")
@@ -137,7 +146,6 @@ class Solution {
 
 @end
 
-
 int main (int argc, const char * argv[])
 {
     @autoreleasepool {
@@ -148,8 +156,12 @@ int main (int argc, const char * argv[])
 }
 ```
 
-- 先go through numbers，插入separator，然后split by separator，then process each segment
+</p></details>
+
+<details><summary>Functional Way</summary><p>
+
 ```swift
+// 先go through numbers，在gap处插入separator (nums[0] - 1, because it's a sorted array, this is guaranteed to be a good separator)，然后split by separator，then process each segment
 class Solution {
     func summaryRanges(_ nums: [Int]) -> [String] {
         guard nums.count > 1 else { return nums.map { return "\($0)" } }
@@ -183,15 +195,20 @@ class Solution {
 }
 ```
 
-***
+</p></details>
+
+*****************************************************************************************************************
 #### [Majority Element](https://leetcode.com/problems/majority-element/)
 > Given an array of size n, find the majority element. 
 
 > The majority element is the element that appears more than ⌊ n/2 ⌋ times.
 
-You may assume that the array is non-empty and the majority element always exist in the array.
-- Use a dictionary to record num frequency
+> You may assume that the array is non-empty and the majority element always exist in the array.
+
+
+<details><summary>Use dictionary</summary><p>
 ```swift
+// Use a dictionary to record num frequency
 class Solution {
     func majorityElement(_ nums: [Int]) -> Int {
         var numCount: [Int : Int] = [:]
@@ -211,9 +228,12 @@ class Solution {
     }
 }
 ```
+</p></details>
 
-- A better solution, just use a count
+<details><summary>Use Count</summary><p>
+
 ```swift
+// A better solution, just use a count
 class Solution {
     func majorityElement(_ nums: [Int]) -> Int {
         if nums.count == 0 {
@@ -282,7 +302,6 @@ class Solution {
 
 @end
 
-
 int main (int argc, const char * argv[])
 {
     @autoreleasepool {
@@ -293,7 +312,10 @@ int main (int argc, const char * argv[])
 }
 ```
 
-***
+</p></details>
+
+
+*****************************************************************************************************************
 #### [Majority Element II](https://leetcode.com/problems/majority-element-ii/)
 
 ```swift
@@ -349,31 +371,83 @@ class Solution {
 }
 ```
 
-***
+*****************************************************************************************************************
 #### [Intersection of Two Arrays](https://leetcode.com/problems/intersection-of-two-arrays/)
+
+*****************************************************************************************************************
 #### [Intersection of Two Arrays II](https://leetcode.com/problems/intersection-of-two-arrays-ii/)
+
+*****************************************************************************************************************
 #### [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/)
+
+*****************************************************************************************************************
 #### [Contains Duplicate II](https://leetcode.com/problems/contains-duplicate-ii/)
+
+*****************************************************************************************************************
 #### [Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/)
+
+*****************************************************************************************************************
 #### [Remove Duplicates from Sorted Array II](https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/)
+
+*****************************************************************************************************************
 #### [Move Zeroes](https://leetcode.com/problems/move-zeroes/)
+
+*****************************************************************************************************************
 #### [Remove Element](https://leetcode.com/problems/remove-element/)
+
+*****************************************************************************************************************
 #### [Two Sum](https://leetcode.com/problems/two-sum/)
+
+*****************************************************************************************************************
 #### [3Sum](https://leetcode.com/problems/3sum/)
+
+*****************************************************************************************************************
 #### [3Sum Closest](https://leetcode.com/problems/3sum-closest/)
+
+*****************************************************************************************************************
 #### [4Sum](https://leetcode.com/problems/4sum/)
+
+*****************************************************************************************************************
 #### [Shortest Word Distance](https://leetcode.com/problems/shortest-word-distance)
+
+*****************************************************************************************************************
 #### [Shortest Word Distance II](https://leetcode.com/problems/shortest-word-distance-ii)
+
+*****************************************************************************************************************
 #### [Shortest Word Distance III](https://leetcode.com/problems/shortest-word-distance-iii)
+
+*****************************************************************************************************************
 #### [Maximum Size Subarray Sum Equals k](https://leetcode.com/problems/maximum-size-subarray-sum-equals-k/)
+
+*****************************************************************************************************************
 #### [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/)
+
+*****************************************************************************************************************
 #### [Rotate Array](https://leetcode.com/problems/rotate-array/)
+
+*****************************************************************************************************************
 #### [Rotate Image](https://leetcode.com/problems/rotate-image/)
+
+*****************************************************************************************************************
 #### [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/)
+
+*****************************************************************************************************************
 #### [Spiral Matrix II](https://leetcode.com/problems/spiral-matrix-ii/)
+
+*****************************************************************************************************************
 #### [Valid Sudoku](https://leetcode.com/problems/valid-sudoku/)
+
+*****************************************************************************************************************
 #### [Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/)
+
+*****************************************************************************************************************
 #### [Next Permutation](https://leetcode.com/problems/next-permutation/)
+
+*****************************************************************************************************************
 #### [Gas Station](https://leetcode.com/problems/gas-station/)
+
+*****************************************************************************************************************
 #### [Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/)
+
+*****************************************************************************************************************
 #### [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/)
