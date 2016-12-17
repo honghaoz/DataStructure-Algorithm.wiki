@@ -1275,7 +1275,6 @@ class Solution {
 >
 ```
 For example, given array S = [1, 0, -1, 0, -2, 2], and target = 0.
-
 A solution set is:
 [
   [-1,  0, 0, 1],
