@@ -38,7 +38,10 @@
 
 > Given a sorted integer array without duplicates, return the summary of its ranges.
 
-> For example, given [0,1,2,4,5,7], return ["0->2","4->5","7"].
+> 
+```
+For example, given [0,1,2,4,5,7], return ["0->2","4->5","7"].
+```
 
 <details><summary>Straight forward method</summary><p>
 
@@ -414,12 +417,15 @@ class Solution {
 #### [Intersection of Two Arrays](https://leetcode.com/problems/intersection-of-two-arrays/)
 > Given two arrays, write a function to compute their intersection.
 
-> Example:
-> Given nums1 = [1, 2, 2, 1], nums2 = [2, 2], return [2].
+> 
+```
+Example:
+Given nums1 = [1, 2, 2, 1], nums2 = [2, 2], return [2].
+```
 
 > Note:
-> Each element in the result must be unique.
-> The result can be in any order.
+> - Each element in the result must be unique.
+> - The result can be in any order.
 
 <details><summary>Use Set</summary><p>
 ```swift
@@ -525,8 +531,11 @@ int main(int argc, const char * argv[]) {
 
 > Given two arrays, write a function to compute their intersection.
 
-> Example:
-> Given nums1 = [1, 2, 2, 1], nums2 = [2, 2], return [2, 2].
+> 
+```
+Example:
+Given nums1 = [1, 2, 2, 1], nums2 = [2, 2], return [2, 2].
+```
 
 > Note:
 
@@ -783,10 +792,12 @@ int main(int argc, const char * argv[]) {
 
 > Do not allocate extra space for another array, you must do this in place with constant memory.
 
-> For example,
-> Given input array nums = [1,1,2],
-
-> Your function should return length = 2, with the first two elements of nums being 1 and 2 respectively. It doesn't matter what you leave beyond the new length.
+> 
+```
+For example,
+Given input array nums = [1,1,2],
+Your function should return length = 2, with the first two elements of nums being 1 and 2 respectively. It doesn't matter what you leave beyond the new length.
+```
 
 <details><summary>Use `lastIndex` to check</summary><p>
 ```swift
@@ -849,11 +860,12 @@ class Solution {
 
 > What if duplicates are allowed at most twice?
 
-> For example,
-
-> Given sorted array nums = [1,1,1,2,2,3],
-
-> Your function should return length = 5, with the first five elements of nums being 1, 1, 2, 2 and 3. It doesn't matter what you leave beyond the new length.
+> 
+```
+For example,
+Given sorted array nums = [1,1,1,2,2,3],
+Your function should return length = 5, with the first five elements of nums being 1, 1, 2, 2 and 3. It doesn't matter what you leave beyond the new length.
+```
 
 <details><summary>Use two indices to record, just compare first index with current num</summary><p>
 ```swift
@@ -906,7 +918,10 @@ class Solution {
 
 > Given an array nums, write a function to move all 0's to the end of it while maintaining the relative order of the non-zero elements.
 
-> For example, given nums = [0, 1, 0, 3, 12], after calling your function, nums should be [1, 3, 12, 0, 0].
+> 
+```
+For example, given nums = [0, 1, 0, 3, 12], after calling your function, nums should be [1, 3, 12, 0, 0].
+```
 
 > Note:
 > - You must do this in-place without making a copy of the array.
@@ -976,11 +991,12 @@ class Solution {
 
 > The order of elements can be changed. It doesn't matter what you leave beyond the new length.
 
-> Example:
-
-> Given input array nums = [3,2,2,3], val = 3
-
-> Your function should return length = 2, with the first two elements of nums being 2.
+> 
+```
+Example:
+Given input array nums = [3,2,2,3], val = 3
+Your function should return length = 2, with the first two elements of nums being 2.
+```
 
 > Hint:
 > - Try two pointers.
@@ -1016,11 +1032,14 @@ class Solution {
 
 > You may assume that each input would have exactly one solution.
 
-> Example:
-> Given nums = [2, 7, 11, 15], target = 9,
+> 
+```
+Example:
+Given nums = [2, 7, 11, 15], target = 9,
+Because nums[0] + nums[1] = 2 + 7 = 9,
+return [0, 1].
+```
 
-> Because nums[0] + nums[1] = 2 + 7 = 9,
-> return [0, 1].
 > UPDATE (2016/2/13):
 > The return format had been changed to zero-based indices. Please read the above updated description carefully.
 
@@ -1071,13 +1090,15 @@ class Solution {
 
 > Note: The solution set must not contain duplicate triplets.
 
-> For example, given array S = [-1, 0, 1, 2, -1, -4],
-
-> A solution set is:
-> [
->   [-1, 0, 1],
->   [-1, -1, 2]
-> ]
+> 
+```
+For example, given array S = [-1, 0, 1, 2, -1, -4],
+A solution set is:
+[
+  [-1, 0, 1],
+  [-1, -1, 2]
+]
+```
 
 <details><summary>Iterate from 0 to count - 1, use two pointers to find results, skip if equals</summary><p>
 ```swift
@@ -1180,6 +1201,15 @@ class Solution {
 
 *****************************************************************************************************************
 #### [3Sum Closest](https://leetcode.com/problems/3sum-closest/)
+
+> Given an array S of n integers, find three integers in S such that the sum is closest to a given number, target. Return the sum of the three integers. You may assume that each input would have exactly one solution.
+
+> 
+```
+For example, given array S = {-1 2 1 -4}, and target = 1.
+The sum that is closest to the target is 2. (-1 + 2 + 1 = 2).
+```
+
 
 <details><summary>Iterate and use two pointers, make sure set initial result</summary><p>
 ```swift
