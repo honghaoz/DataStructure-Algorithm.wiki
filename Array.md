@@ -1181,9 +1181,58 @@ class Solution {
 *****************************************************************************************************************
 #### [3Sum Closest](https://leetcode.com/problems/3sum-closest/)
 
-<details><summary>Solution Summary</summary><p>
+<details><summary>Iterate and use two pointers, make sure set initial result</summary><p>
 ```swift
+class Solution {
+    func threeSumClosest(_ nums: [Int], _ target: Int) -> Int {
+        var result: Int = 0
+		guard nums.count > 2 else { return result } // question to ask
+		let nums = nums.sorted()
+		
+		for i in 0..<(nums.count) {
+			if i > 0 && nums[i] == nums[i - 1] { continue }
+			
+			var j = i + 1
+			var k = nums.count - 1
+			
+			// set initial value
+			if i == 0 {
+				result = nums[i] + nums[j] + nums[k]
+				if result == target {
+					return result
+				}
+			}
+			
+			while j < k {
+				let newSum = nums[i] + nums[j] + nums[k]
+				if abs(newSum - target) < abs(result - target) {
+					result = newSum
+				}
+				
+				if newSum < target {
+					j += 1
+					while nums[j] == nums[j - 1] && j < k {
+						j += 1
+					}
+				}
+				else if newSum > target {
+					k -= 1
+					while nums[k] == nums[k + 1] && j < k {
+						k -= 1
+					}
+				}
+				else {
+					result = target
+					break
+				}
+			}
+		}
+		
+		return result
+    }
+}
 ```
+
 </p></details>
 
 *****************************************************************************************************************
