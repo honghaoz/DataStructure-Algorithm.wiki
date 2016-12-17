@@ -1648,13 +1648,10 @@ class Solution {
     
     func rotate(_ nums: inout [Int], _ from: Int, _ to: Int) {
         guard 0 <= from && from < to && to <= nums.count else { return }
-        // count: 3, 3 / 2 = 1, rotate 1
-        // count: 4, 4 / 2 = 2, rotate 2
-        let times = (to - from) / 2
         
         var left = from
         var right = to - 1
-        for _ in 0..<times {
+        while left < right {
             (nums[left], nums[right]) = (nums[right], nums[left])
             left += 1
             right -= 1
