@@ -607,10 +607,62 @@ class Solution {
 
 *****************************************************************************************************************
 #### [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/)
+> Given an array of integers, find if the array contains any duplicates. Your function should return true if any value appears at least twice in the array, and it should return false if every element is distinct.
 
-<details><summary>Solution Summary</summary><p>
+<details><summary>Use dictionary to check</summary><p>
 ```swift
+class Solution {
+    func containsDuplicate(_ nums: [Int]) -> Bool {
+        var hash: [Int : Int] = [:]
+		for num in nums {
+			if hash[num] == nil {
+				hash[num] = 0
+			} else {
+				return true
+			}
+		}
+		
+		return false
+    }
+}
 ```
+
+```objective-c
+#import <Foundation/Foundation.h>
+#import <stdio.h>
+
+@interface Solution: NSObject
++ (BOOL)containsDuplicate:(NSArray *)nums;
+@end
+
+@implementation Solution
++ (BOOL)containsDuplicate:(NSArray *)nums
+{
+	NSMutableDictionary *hash = [[NSMutableDictionary alloc] init];
+	for (NSNumber *num in nums) {
+		if (hash[num] != nil) {
+			return YES;
+		}
+		else {
+			hash[num] = @0;
+		}
+	}
+	
+	return NO;
+}
+@end
+
+// Main
+int main(int argc, const char * argv[]) {
+	@autoreleasepool {
+		NSArray *nums = @[@1, @3, @3, @3, @5];
+		BOOL res = [Solution containsDuplicate:nums];
+		NSLog(@"%@", res ? @"YES" : @"NO");
+	}
+	return 0;
+}
+```
+
 </p></details>
 
 *****************************************************************************************************************
