@@ -706,9 +706,74 @@ int main(int argc, const char * argv[]) {
 *****************************************************************************************************************
 #### [Contains Duplicate II](https://leetcode.com/problems/contains-duplicate-ii/)
 
-<details><summary>Solution Summary</summary><p>
+> Given an array of integers and an integer k, find out whether there are two distinct indices i and j in the array such that nums[i] = nums[j] and the difference between i and j is at most k.
+
+<details><summary>Use a dictionary to record last index</summary><p>
 ```swift
+class Solution {
+    func containsNearbyDuplicate(_ nums: [Int], _ k: Int) -> Bool {
+        var hash: [Int : Int] = [:] // key: num, value: lastIndex
+        for i in 0..<nums.count {
+            if let lastIndex = hash[nums[i]] {
+                if i - lastIndex <= k {
+                    return true
+                } else {
+                    hash[nums[i]] = i
+                }
+            }
+            else {
+                hash[nums[i]] = i
+            }
+        }
+        return false
+    }
+}
 ```
+
+```objective-c
+#import <Foundation/Foundation.h>
+#import <stdio.h>
+
+@interface Solution: NSObject
++ (void)run;
+@end
+
+@implementation Solution
++ (void)run
+{
+	NSArray *nums = @[@1, @3, @2, @1, @3, @5];
+	NSInteger k = 2;
+	assert([self containsNearbyDuplicate:nums withK:k] == NO);
+	
+	k = 3;
+	assert([self containsNearbyDuplicate:nums withK:k] == YES);
+}
+
++ (BOOL)containsNearbyDuplicate:(NSArray *)nums withK:(NSInteger)k
+{
+	NSMutableDictionary *hash = [NSMutableDictionary new];
+	for (NSInteger i = 0; i < nums.count; i++) {
+		if (hash[nums[i]] != nil) {
+			if (i - [hash[nums[i]] integerValue] <= k) {
+				return YES;
+			}
+		}
+		hash[nums[i]] = [NSNumber numberWithInteger:i];
+	}
+	return NO;
+}
+
+@end
+
+// Main
+int main(int argc, const char * argv[]) {
+	@autoreleasepool {
+		[Solution run];
+	}
+	return 0;
+}
+```
+
 </p></details>
 
 *****************************************************************************************************************
