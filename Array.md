@@ -665,6 +665,44 @@ int main(int argc, const char * argv[]) {
 
 </p></details>
 
+<details><summary>Compare set.count with array.count</summary><p>
+```swift
+class Solution {
+    func containsDuplicate(_ nums: [Int]) -> Bool {
+        return Set<Int>(nums).count < nums.count
+    }
+}
+```
+
+```objective-c
+#import <Foundation/Foundation.h>
+#import <stdio.h>
+
+@interface Solution: NSObject
++ (BOOL)containsDuplicate:(NSArray *)nums;
+@end
+
+@implementation Solution
++ (BOOL)containsDuplicate:(NSArray *)nums
+{
+	NSSet *set = [[NSSet alloc] initWithArray:nums];
+	return set.count < nums.count;
+}
+@end
+
+// Main
+int main(int argc, const char * argv[]) {
+	@autoreleasepool {
+		NSArray *nums = @[@1, @3, @3, @3, @5];
+		BOOL res = [Solution containsDuplicate:nums];
+		NSLog(@"%@", res ? @"YES" : @"NO");
+	}
+	return 0;
+}
+```
+
+</p></details>
+
 *****************************************************************************************************************
 #### [Contains Duplicate II](https://leetcode.com/problems/contains-duplicate-ii/)
 
