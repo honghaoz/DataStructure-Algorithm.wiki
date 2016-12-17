@@ -1024,7 +1024,7 @@ class Solution {
 > UPDATE (2016/2/13):
 > The return format had been changed to zero-based indices. Please read the above updated description carefully.
 
-<details><summary>Easy solution</summary><p>
+<details><summary>Use dictionary to store number->index, find target index</summary><p>
 ```swift
 class Solution {
     func twoSum(_ nums: [Int], _ target: Int) -> [Int] {
