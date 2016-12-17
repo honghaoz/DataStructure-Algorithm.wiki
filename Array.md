@@ -1709,7 +1709,8 @@ class Solution {
 > Follow up: Could you do this in-place?
 
 <details><summary>Rotate level by level, then by item</summary><p>
-https://cloud.githubusercontent.com/assets/3926785/21289909/ed38ad2c-c476-11e6-8915-d58d8f1f8822.png
+<img width="214" alt="screen shot 2016-12-17 at 4 34 42 pm" src="https://cloud.githubusercontent.com/assets/3926785/21289909/ed38ad2c-c476-11e6-8915-d58d8f1f8822.png">
+
 ```swift
 // Swift
 class Solution {
