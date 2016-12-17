@@ -1487,8 +1487,74 @@ class Solution {
 *****************************************************************************************************************
 #### [Maximum Size Subarray Sum Equals k](https://leetcode.com/problems/maximum-size-subarray-sum-equals-k/)
 
-<details><summary>Solution Summary</summary><p>
+> Given an array nums and a target value k, find the maximum length of a subarray that sums to k. If there isn't one, return 0 instead.
+
+> **Note**:
+The sum of the entire nums array is guaranteed to fit within the 32-bit signed integer range.
+
+>
+```
+**Example 1**:
+Given nums = [1, -1, 5, -2, 3], k = 3,
+return 4. (because the subarray [1, -1, 5, -2] sums to 3 and is the longest)
+```
+
+>
+```
+**Example 2**:
+Given nums = [-2, -1, 2, 1], k = 1,
+return 2. (because the subarray [-1, 2] sums to 1 and is the longest)
+```
+
+> **Follow Up**:
+> Can you do it in O(n) time?
+
+<details><summary>Use Sum Dictionary</summary><p>
 ```swift
+class Solution {
+    func maxSubArrayLen(_ nums: [Int], _ k: Int) -> Int {
+        var sumToIndex = [Int : Int]()
+        sumToIndex[0] = -1 // This is essential
+        
+        var res = 0
+        var sum = 0
+        for i in 0..<nums.count {
+            sum += nums[i]
+            if let pre = sumToIndex[sum - k] {
+                res = max(res, i - pre)
+            }
+            
+            // Only update when there's no sum key. Because we want to keep farmost index which has this sum
+            if sumToIndex[sum] == nil {
+                sumToIndex[sum] = i
+            }
+        }
+        return res
+    }
+}
+```
+
+```objective-c
++ (NSInteger)maxSubArrayLen:(NSArray <NSNumber *> *)nums withK:(NSInteger)k
+{
+	NSMutableDictionary *sumToIndex = [NSMutableDictionary new];
+	sumToIndex[@0] = @(-1);
+	
+	NSInteger sum = 0;
+	NSInteger res = 0;
+	for (NSInteger i = 0; i < nums.count; i++) {
+		sum += [nums[i] integerValue];
+		NSInteger restSum = sum - k;
+		if (sumToIndex[@(restSum)] != nil) {
+			res = MAX(res, i - [sumToIndex[@(restSum)] integerValue]);
+		}
+		
+		if (sumToIndex[@(sum)] == nil) {
+			sumToIndex[@(sum)] = @(i);
+		}
+	}
+	return res;
+}
 ```
 </p></details>
 
