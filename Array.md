@@ -1335,9 +1335,64 @@ class Solution {
 *****************************************************************************************************************
 #### [Shortest Word Distance](https://leetcode.com/problems/shortest-word-distance)
 
-<details><summary>Solution Summary</summary><p>
-```swift
+> Given a list of words and two words word1 and word2, return the shortest distance between these two words in the list.
+
+>
 ```
+For example,
+Assume that words = ["practice", "makes", "perfect", "coding", "makes"].
+Given word1 = “coding”, word2 = “practice”, return 3.
+Given word1 = "makes", word2 = "coding", return 1.
+```
+
+> **Note**: You may assume that word1 does not equal to word2, and word1 and word2 are both in the list.
+
+<details><summary>Use to indices to record last appeared index, record min distance</summary><p>
+```swift
+class Solution {
+    func shortestDistance(_ words: [String], _ word1: String, _ word2: String) -> Int {
+        var index1 = -1
+        var index2 = -1
+        var res = Int.max
+        
+        for i in 0..<words.count {
+            if words[i] == word1 {
+                index1 = i
+            }
+            if words[i] == word2 {
+                index2 = i
+            }
+            if index1 != -1 && index2 != -1 {
+                res = min(res, abs(index1 - index2))
+            }
+        }
+        return res
+    }
+}
+```
+
+```objective-c
++ (NSInteger)shortestDistance:(NSArray *)words word1:(NSString *)word1 word2:(NSString *)word2
+{
+	NSInteger index1 = -1;
+	NSInteger index2 = -1;
+	NSInteger res = INT_MAX;
+	
+	for (NSInteger i = 0; i < words.count; i++) {
+		if ([words[i] isEqualTo:word1]) {
+			index1 = i;
+		}
+		if ([words[i] isEqualTo:word2]) {
+			index2 = i;
+		}
+		if (index1 != -1 && index2 != -1) {
+			res = MIN(res, labs(index1 - index2));
+		}
+	}
+	return res;
+}
+```
+
 </p></details>
 
 *****************************************************************************************************************
