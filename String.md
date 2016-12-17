@@ -20,6 +20,7 @@ return "blue is sky the".
 
 > Could you do it in-place without allocating extra space?
 
+> Related problem: [Rotate Array](https://github.com/honghaoz/CrackingTheCodingInterview/wiki/Array#rotate-array)
 <details><summary>Solution Summary</summary><p>
 
 ```java
