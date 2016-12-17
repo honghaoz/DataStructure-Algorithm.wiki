@@ -25,6 +25,7 @@ return "blue is sky the".
 <details><summary>Solution Summary</summary><p>
 
 ```java
+// Java
 public class Solution {
     public void reverseWords(char[] s) {
         // step1: reverse each word
@@ -61,6 +62,7 @@ public class Solution {
 ```
 
 ```objective-c
+// Objective-C
 + (void)reverseWords:(NSMutableString *)s
 {
 	// step1: reverse each word
