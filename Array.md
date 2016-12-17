@@ -1600,9 +1600,104 @@ class Solution {
 *****************************************************************************************************************
 #### [Rotate Array](https://leetcode.com/problems/rotate-array/)
 
-<details><summary>Solution Summary</summary><p>
-```swift
+> Rotate an array of n elements to the right by k steps.
+
+> 
 ```
+For example, with n = 7 and k = 3, the array [1,2,3,4,5,6,7] is rotated to [5,6,7,1,2,3,4].
+```
+
+> **Note**:
+Try to come up as many solutions as you can, there are at least 3 different ways to solve this problem.
+
+> Hint:
+
+> Could you do it in-place with O(1) extra space?
+
+> Related problem: [Reverse Words in a String II](https://leetcode.com/problems/reverse-words-in-a-string-ii/)
+
+<details><summary>Use swift array slice</summary><p>
+```swift
+class Solution {
+    func rotate(_ nums: inout [Int], _ k: Int) {
+        guard nums.isEmpty == false else { return }
+		
+		let k = k % nums.count
+		let rightPart = nums[(nums.count - k)..<nums.count]
+		let leftPart = nums[0..<(nums.count - k)]
+		nums = Array(rightPart) + Array(leftPart)
+    }
+}
+```
+</p></details>
+
+<details><summary>Rotate each segments, then rotate the whole segment</summary><p>
+```swift
+class Solution {
+    func rotate(_ nums: inout [Int], _ k: Int) {
+        guard nums.isEmpty == false else { return }
+        
+        let k = k % nums.count
+        // rotate elements except rest k elements
+        rotate(&nums, 0, nums.count - k)
+        // rotate rest k elements
+        rotate(&nums, nums.count - k, nums.count)
+        // rotate whole array
+        rotate(&nums, 0, nums.count)
+    }
+    
+    func rotate(_ nums: inout [Int], _ from: Int, _ to: Int) {
+        guard 0 <= from && from < to && to <= nums.count else { return }
+        // count: 3, 3 / 2 = 1, rotate 1
+        // count: 4, 4 / 2 = 2, rotate 2
+        let times = (to - from) / 2
+        
+        var left = from
+        var right = to - 1
+        for _ in 0..<times {
+            (nums[left], nums[right]) = (nums[right], nums[left])
+            left += 1
+            right -= 1
+        }
+    }
+}
+```
+
+```objective-c
++ (void)rotate:(NSMutableArray <NSNumber *> *)nums k:(NSInteger)k
+{
+	if (nums.count == 0) {
+		return;
+	}
+	
+	NSInteger reducedK = k % nums.count;
+	
+	[self rotate:nums from:0 to:nums.count - reducedK];
+	[self rotate:nums from:nums.count - reducedK to: nums.count];
+	[self rotate:nums from:0 to:nums.count];
+}
+
++ (void)rotate:(NSMutableArray <NSNumber *> *)nums from:(NSInteger)from to:(NSInteger)to
+{
+	if (!(0 <= from && from < to && to <= nums.count)) {
+		return;
+	}
+	
+	NSInteger times = (to - from) / 2;
+	NSInteger left = from;
+	NSInteger right = to - 1;
+	
+	for (NSInteger i = 0; i < times; i++) {
+		NSNumber *temp = nums[left];
+		nums[left] = nums[right];
+		nums[right] = temp;
+		
+		left += 1;
+		right -= 1;
+	}
+}
+```
+
 </p></details>
 
 *****************************************************************************************************************
