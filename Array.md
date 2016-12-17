@@ -487,6 +487,37 @@ class Solution {
     }
 }
 ```
+
+```objective-c
+#import <Foundation/Foundation.h>
+#import <stdio.h>
+
+@interface Solution: NSObject
++ (NSArray *)intersection:(NSArray *)nums1 with:(NSArray *)nums2;
+@end
+
+@implementation Solution
++ (NSArray *)intersection:(NSArray *)nums1 with:(NSArray *)nums2
+{
+	NSMutableSet *set1 = [[NSMutableSet alloc] initWithArray:nums1];
+	NSSet *set2 = [[NSSet alloc] initWithArray:nums2];
+	
+	[set1 intersectSet:set2];
+	return [set1 allObjects];
+}
+@end
+
+// Main
+int main(int argc, const char * argv[]) {
+	@autoreleasepool {
+		NSArray *nums1 = @[@1, @3, @3, @3, @5];
+		NSArray *nums2 = @[@2, @3, @3, @6];
+		NSArray *res = [Solution intersection:nums1 with:nums2];
+		NSLog(@"%@", [NSString stringWithFormat:@"%@", res]);
+	}
+	return 0;
+}
+```
 </p></details>
 
 *****************************************************************************************************************
