@@ -1614,7 +1614,7 @@ Try to come up as many solutions as you can, there are at least 3 different ways
 
 > Could you do it in-place with O(1) extra space?
 
-> Related problem: [Reverse Words in a String II](https://leetcode.com/problems/reverse-words-in-a-string-ii/)
+> Related problem: [Reverse Words in a String II](https://github.com/honghaoz/CrackingTheCodingInterview/wiki/String#reverse-words-in-a-string-ii)
 
 <details><summary>Use swift array slice</summary><p>
 ```swift
