@@ -1268,8 +1268,68 @@ class Solution {
 *****************************************************************************************************************
 #### [4Sum](https://leetcode.com/problems/4sum/)
 
-<details><summary>Solution Summary</summary><p>
+> Given an array S of n integers, are there elements a, b, c, and d in S such that a + b + c + d = target? Find all unique quadruplets in the array which gives the sum of target.
+
+> **Note**: The solution set must not contain duplicate quadruplets.
+
+>
+```
+For example, given array S = [1, 0, -1, 0, -2, 2], and target = 0.
+
+A solution set is:
+[
+  [-1,  0, 0, 1],
+  [-2, -1, 1, 2],
+  [-2,  0, 0, 2]
+]
+```
+
+<details><summary>One extra iteration on 3Sum</summary><p>
 ```swift
+class Solution {
+    func fourSum(_ nums: [Int], _ target: Int) -> [[Int]] {
+        var results: [[Int]] = []
+        guard nums.count > 3 else { return results }
+        
+        let nums = nums.sorted()
+        for i in 0..<(nums.count) {
+            if i > 0 && nums[i] == nums[i - 1] { continue }
+            for j in (i + 1)..<(nums.count) {
+                if j > (i + 1) && nums[j] == nums[j - 1] { continue }
+                var a = j + 1
+                var b = nums.count - 1
+                while a < b {
+                    let newSum = nums[i] + nums[j] + nums[a] + nums[b]
+                    if newSum < target {
+                        a += 1
+                        while nums[a] == nums[a - 1] && a < b {
+                            a += 1
+                        }
+                    }
+                    else if newSum > target {
+                        b -= 1
+                        while nums[b] == nums[b + 1] && a < b {
+                            b -= 1
+                        }
+                    }
+                    else {
+                        results.append([nums[i], nums[j], nums[a], nums[b]])
+                        a += 1
+                        b -= 1
+                        while nums[a] == nums[a - 1] && a < b {
+                            a += 1
+                        }
+                        while nums[b] == nums[b + 1] && a < b {
+                            b -= 1
+                        }
+                    }
+                }
+            }
+        }
+        
+        return results
+    }
+}
 ```
 </p></details>
 
