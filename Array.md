@@ -17,7 +17,7 @@
 13 | ✅ | [3Sum](#3sum)| Medium
 14 | ✅ | [3Sum Closest](#3sum-closest)| Medium
 15 | ✅ | [4Sum](#4sum)| Medium
-16 | ⛔️ | [Shortest Word Distance](#shortest-word-distance) | Easy
+16 | ✅ | [Shortest Word Distance](#shortest-word-distance) | Easy
 17 | ⛔️ | [Shortest Word Distance II](#shortest-word-distance-ii) | - 
 18 | ⛔️ | [Shortest Word Distance III](#shortest-word-distance-iii) | -
 19 | ✅ | [Maximum Size Subarray Sum Equals k](#maximum-size-subarray-sum-equals-k)| Easy
