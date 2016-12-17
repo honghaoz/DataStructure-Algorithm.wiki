@@ -18,8 +18,8 @@
 14 | ✅ | [3Sum Closest](#3sum-closest)| Medium
 15 | ✅ | [4Sum](#4sum)| Medium
 16 | ✅ | [Shortest Word Distance](#shortest-word-distance) | Easy
-17 | ⛔️ | [Shortest Word Distance II](#shortest-word-distance-ii) | - 
-18 | ⛔️ | [Shortest Word Distance III](#shortest-word-distance-iii) | -
+17 | ⚠️ | [Shortest Word Distance II](#shortest-word-distance-ii) | Medium 
+18 | ✅ | [Shortest Word Distance III](#shortest-word-distance-iii) | Medium
 19 | ✅ | [Maximum Size Subarray Sum Equals k](#maximum-size-subarray-sum-equals-k)| Easy
 20 | ✅ | [Product of Array Except Self](#product-of-array-except-self)| Medium
 21 | ✅ | [Rotate Array](#rotate-array)| Easy
@@ -1398,16 +1398,72 @@ class Solution {
 *****************************************************************************************************************
 #### [Shortest Word Distance II](https://leetcode.com/problems/shortest-word-distance-ii)
 
-<details><summary>Solution Summary</summary><p>
+> This is a **follow up** of Shortest Word Distance. The only difference is now you are given the list of words and your method will be called repeatedly many times with different parameters. How would you optimize it?
+
+> Design a class which receives a list of words in the constructor, and implements a method that takes two words word1 and word2 and return the shortest distance between these two words in the list.
+
+>
+```
+For example,
+Assume that words = ["practice", "makes", "perfect", "coding", "makes"].
+Given word1 = “coding”, word2 = “practice”, return 3.
+Given word1 = "makes", word2 = "coding", return 1.
+```
+
+> **Note**:
+> You may assume that word1 does not equal to word2, and word1 and word2 are both in the list.
+
+<details><summary>Use a hash map to store indices for words, calculate the minimum distance from two arrays using two pointers</summary><p>
 ```swift
+// TODO
 ```
 </p></details>
 
 *****************************************************************************************************************
 #### [Shortest Word Distance III](https://leetcode.com/problems/shortest-word-distance-iii)
 
-<details><summary>Solution Summary</summary><p>
+<details><summary>Same process for word1 == word2, if equals, use extra `lastChanged` variable to help alternately updating index1 and index2 (用一个辅助变量记录上一次更改过的index，来交替update index)</summary><p>
 ```swift
+class Solution {
+    func shortestWordDistance(_ words: [String], _ word1: String, _ word2: String) -> Int {
+        var index1 = -1
+        var index2 = -1
+        var res = Int.max
+        
+        if word1 == word2 {
+            var lastChanged = -1 // either 1 or 2
+            for i in 0..<words.count {
+                if words[i] == word1 && lastChanged != 1 {
+                    index1 = i
+                    lastChanged = 1
+                }
+                else if words[i] == word2 && lastChanged != 2 {
+                    index2 = i
+                    lastChanged = 2
+                }
+                
+                if index1 != -1 && index2 != -1 {
+                    res = min(res, abs(index1 - index2))
+                }
+            }
+        }
+        else {
+            for i in 0..<words.count {
+                if words[i] == word1 {
+                    index1 = i
+                }
+                if words[i] == word2 {
+                    index2 = i
+                }
+                if index1 != -1 && index2 != -1 {
+                    res = min(res, abs(index1 - index2))
+                }
+            }
+        }
+        
+        return res
+    }
+}
 ```
 </p></details>
 
