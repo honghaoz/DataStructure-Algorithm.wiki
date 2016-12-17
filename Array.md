@@ -1041,6 +1041,27 @@ class Solution {
     }
 }
 ```
+
+```objective-c
++ (NSArray *)twoSum:(NSArray *)nums withTarget:(NSInteger)target
+{
+	NSMutableDictionary *dict = [NSMutableDictionary new];
+	for (NSInteger i = 0; i < nums.count; i++)
+	{
+		NSNumber *toFind = @(target - [nums[i] integerValue]);
+		if (dict[toFind] != nil)
+		{
+			return @[dict[toFind], @(i)];
+		}
+		else
+		{
+			dict[nums[i]] = @(i);
+		}
+	}
+	return @[];
+}
+```
+
 </p></details>
 
 *****************************************************************************************************************
