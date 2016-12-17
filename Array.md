@@ -779,9 +779,58 @@ int main(int argc, const char * argv[]) {
 *****************************************************************************************************************
 #### [Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/)
 
-<details><summary>Solution Summary</summary><p>
+<details><summary>Use `lastIndex` to check</summary><p>
 ```swift
+class Solution {
+    func removeDuplicates(_ nums: inout [Int]) -> Int {
+		guard nums.count > 0 else {
+			return 0
+		}
+		
+		var lastIndex: Int = 0
+		for num in nums {
+			if nums[lastIndex] != num {
+				lastIndex += 1
+				nums[lastIndex] = num
+			}
+		}
+		
+		return lastIndex + 1
+	}
+}
 ```
+
+```swift
+// A cleaner solution
+class Solution {
+    func removeDuplicates(_ nums: inout [Int]) -> Int {
+		var lastIndex = -1
+		for i in 0..<nums.count {
+		    if lastIndex == -1 || nums[lastIndex] != nums[i] {
+		        lastIndex += 1
+		        nums[lastIndex] = nums[i]
+		    }
+		}
+		return lastIndex + 1
+	}
+}
+```
+
+```objective-c
++ (NSInteger)removeDuplicates:(NSMutableArray *)nums
+{
+	NSInteger lastIndex = -1;
+	for (NSInteger i = 0; i < nums.count; i++) {
+		// if not equal, move lastIndex and update nums
+		if (lastIndex == -1 || nums[lastIndex] != nums[i]) {
+			lastIndex += 1;
+			nums[lastIndex] = nums[i];
+		}
+	}
+	return lastIndex + 1;
+}
+```
+
 </p></details>
 
 *****************************************************************************************************************
