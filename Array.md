@@ -1079,8 +1079,102 @@ class Solution {
 >   [-1, -1, 2]
 > ]
 
-<details><summary>Solution Summary</summary><p>
+<details><summary>Iterate from 0 to count - 1, use two pointers to find results, skip if equals</summary><p>
 ```swift
+class Solution {
+    func threeSum(_ nums: [Int]) -> [[Int]] {
+        var results: [[Int]] = []
+		guard nums.count >= 3 else { return results }
+		let nums = nums.sorted()
+		
+		let target = 0
+		for i in 0..<(nums.count) {
+			// Try first element, but skip duplicated nums
+			if i > 0 && nums[i] == nums[i - 1] {
+				continue
+			}
+			
+			var j = i + 1
+			var k = nums.count - 1
+			while j < k {
+				if nums[i] + nums[j] + nums[k] == target {
+					results.append([nums[i], nums[j], nums[k]])
+					j += 1
+					while nums[j] == nums[j - 1] && j < k {
+						j += 1
+					}
+					
+					k -= 1
+					while nums[k] == nums[k + 1] && j < k {
+						k -= 1
+					}
+				}
+				else if nums[i] + nums[j] + nums[k] < target {
+					j += 1
+					while nums[j] == nums[j - 1] && j < k {
+						j += 1
+					}
+				}
+				else {
+					k -= 1
+					while nums[k] == nums[k + 1] && j < k {
+						k -= 1
+					}
+				}
+			}
+		}
+		
+		return results
+    }
+}
+```
+
+```objective-c
++ (NSArray *)threeSum:(NSArray *)nums
+{
+	NSArray *sortedNums = [nums sortedArrayUsingSelector:@selector(compare:)];
+	NSMutableArray *res = [NSMutableArray new];
+	for (NSInteger i = 0; i < sortedNums.count; i++)
+	{
+		if (i != 0 && sortedNums[i] == sortedNums[i - 1])
+		{
+			continue;
+		}
+		
+		NSInteger left = i + 1;
+		NSInteger right = sortedNums.count - 1;
+		while (left < right)
+		{
+			NSInteger target = 0 - [sortedNums[i] integerValue];
+			NSInteger leftNumber = [sortedNums[left] integerValue];
+			NSInteger rightNumber = [sortedNums[right] integerValue];
+			if (leftNumber + rightNumber < target) {
+				left += 1;
+				while (sortedNums[left] == sortedNums[left - 1] && left < right) {
+					left += 1;
+				}
+			}
+			else if (leftNumber + rightNumber > target) {
+				right -= 1;
+				while (sortedNums[right] == sortedNums[right + 1] && left < right) {
+					right -= 1;
+				}
+			}
+			else {
+				[res addObject:@[sortedNums[i], sortedNums[left], sortedNums[right]]];
+				left += 1;
+				while (sortedNums[left] == sortedNums[left - 1] && left < right) {
+					left += 1;
+				}
+				right -= 1;
+				while (sortedNums[right] == sortedNums[right + 1] && left < right) {
+					right -= 1;
+				}
+			}
+		}
+	}
+	return res;
+}
 ```
 </p></details>
 
