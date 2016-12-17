@@ -845,8 +845,59 @@ class Solution {
 *****************************************************************************************************************
 #### [Remove Duplicates from Sorted Array II](https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/)
 
+> Follow up for "Remove Duplicates":
+
+> What if duplicates are allowed at most twice?
+
+> For example,
+
+> Given sorted array nums = [1,1,1,2,2,3],
+
+> Your function should return length = 5, with the first five elements of nums being 1, 1, 2, 2 and 3. It doesn't matter what you leave beyond the new length.
+
 <details><summary>Solution Summary</summary><p>
 ```swift
+class Solution {
+    func removeDuplicates(_ nums: inout [Int]) -> Int {
+        guard nums.count > 2 else {
+		return nums.count
+	}
+		
+	var lastIndex1: Int = 0
+	var lastIndex2: Int = 1
+		
+	for i in 2 ..< nums.count {
+		if nums[i] != nums[lastIndex1] {
+			lastIndex1 += 1
+			lastIndex2 += 1
+			nums[lastIndex2] = nums[i]
+		}
+	}
+		
+	return lastIndex2 + 1
+    }
+}
+```
+
+```objective-c
++ (NSInteger)removeDuplicates:(NSMutableArray *)nums
+{
+	if (nums.count <= 2) {
+		return nums.count;
+	}
+	
+	NSInteger lastIndex1 = 0;
+	NSInteger lastIndex2 = 1;
+	
+	for (NSInteger i = 2; i < nums.count; i++) {
+		if (nums[i] != nums[lastIndex1]) {
+			lastIndex1 += 1;
+			lastIndex2 += 1;
+			nums[lastIndex2] = nums[i];
+		}
+	}
+	return lastIndex2 + 1;
+}
 ```
 </p></details>
 
