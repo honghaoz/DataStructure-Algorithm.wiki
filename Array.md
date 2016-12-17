@@ -1702,8 +1702,25 @@ class Solution {
 *****************************************************************************************************************
 #### [Rotate Image](https://leetcode.com/problems/rotate-image/)
 
-<details><summary>Solution Summary</summary><p>
+> You are given an n x n 2D matrix representing an image.
+
+> Rotate the image by 90 degrees (clockwise).
+
+> Follow up: Could you do this in-place?
+
+<details><summary>Rotate level by level(i), </summary><p>
 ```swift
+class Solution {
+    func rotate(_ matrix: inout [[Int]]) {
+		let d = matrix.count
+        for level in 0..<Int(ceil(Double(d / 2))) {
+            for j in level..<(d - level - 1) {
+                (matrix[level][j], matrix[d - j - 1][level], matrix[d - level - 1][d - j - 1], matrix[j][d - level - 1]) =
+                    (matrix[d - j - 1][level], matrix[d - level - 1][d - j - 1], matrix[j][d - level - 1], matrix[level][j])
+            }
+        }
+	}
+}
 ```
 </p></details>
 
