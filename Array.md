@@ -1422,6 +1422,23 @@ Given word1 = "makes", word2 = "coding", return 1.
 *****************************************************************************************************************
 #### [Shortest Word Distance III](https://leetcode.com/problems/shortest-word-distance-iii)
 
+> This is a **follow up** of Shortest Word Distance. The only difference is now word1 could be the same as word2.
+
+> Given a list of words and two words word1 and word2, return the shortest distance between these two words in the list.
+
+> _word1_ and _word2_ may be the same and they represent two individual words in the list.
+
+>
+```
+For example,
+Assume that words = ["practice", "makes", "perfect", "coding", "makes"].
+Given word1 = “makes”, word2 = “coding”, return 1.
+Given word1 = "makes", word2 = "makes", return 3.
+```
+
+> **Note**:
+You may assume word1 and word2 are both in the list.
+
 <details><summary>Same process for word1 == word2, if equals, use extra `lastChanged` variable to help alternately updating index1 and index2 (用一个辅助变量记录上一次更改过的index，来交替update index)</summary><p>
 ```swift
 class Solution {
