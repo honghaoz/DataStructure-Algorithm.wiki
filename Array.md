@@ -1633,6 +1633,7 @@ class Solution {
 
 <details><summary>Rotate each segments, then rotate the whole segment</summary><p>
 ```swift
+// Swift
 class Solution {
     func rotate(_ nums: inout [Int], _ k: Int) {
         guard nums.isEmpty == false else { return }
@@ -1661,6 +1662,7 @@ class Solution {
 ```
 
 ```objective-c
+// Objective-C
 + (void)rotate:(NSMutableArray <NSNumber *> *)nums k:(NSInteger)k
 {
 	if (nums.count == 0) {
