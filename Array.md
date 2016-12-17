@@ -439,6 +439,44 @@ class Solution {
     }
 }
 ```
+
+```objective-c
+#import <Foundation/Foundation.h>
+#import <stdio.h>
+
+@interface Solution: NSObject
++ (NSArray *)intersection:(NSArray *)nums1 with:(NSArray *)nums2;
+@end
+
+@implementation Solution
++ (NSArray *)intersection:(NSArray *)nums1 with:(NSArray *)nums2
+{
+	NSMutableSet *res = [NSMutableSet new];
+	
+	for (NSNumber *num1 in nums1) {
+		for (NSNumber *num2 in nums2) {
+			if (num1 == num2) {
+				[res addObject:num1];
+			}
+		}
+	}
+	
+	return [res allObjects];
+}
+@end
+
+// Main
+int main(int argc, const char * argv[]) {
+	@autoreleasepool {
+		NSArray *nums1 = @[@1, @3, @3, @3, @5];
+		NSArray *nums2 = @[@2, @3, @3, @6];
+		NSArray *res = [Solution intersection:nums1 with:nums2];
+		NSLog(@"%@", [NSString stringWithFormat:@"%@", res]);
+	}
+	return 0;
+}
+```
+
 </p></details>
 
 <details><summary>Set Intersection</summary><p>
