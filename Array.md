@@ -855,7 +855,7 @@ class Solution {
 
 > Your function should return length = 5, with the first five elements of nums being 1, 1, 2, 2 and 3. It doesn't matter what you leave beyond the new length.
 
-<details><summary>Solution Summary</summary><p>
+<details><summary>Use two indices to record, just compare first index with current num</summary><p>
 ```swift
 class Solution {
     func removeDuplicates(_ nums: inout [Int]) -> Int {
