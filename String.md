@@ -60,4 +60,41 @@ public class Solution {
 }
 ```
 
+```objective-c
++ (void)reverseWords:(NSMutableString *)s
+{
+	// step1: reverse each word
+	NSInteger start = 0;
+	for (NSInteger i = 0; i < s.length; i++) {
+		if ([[s substringWithRange:NSMakeRange(i, 1)] isEqualTo:@" "]) {
+			[self reverse:s from:start to:i];
+			start = i + 1;
+		}
+		
+		if (i == s.length - 1) {
+			[self reverse:s from:start to:i + 1];
+		}
+	}
+	
+	// step2: reverse the whole string
+	[self reverse:s from:0 to:s.length];
+}
+
++ (void)reverse:(NSMutableString *)s from:(NSInteger)from to:(NSInteger)to
+{
+	NSInteger left = from;
+	NSInteger right = to - 1;
+	while (left < right) {
+		NSString *temp = [s substringWithRange:NSMakeRange(left, 1)];
+		[s replaceCharactersInRange:NSMakeRange(left, 1)
+						 withString:[s substringWithRange:NSMakeRange(right, 1)]];
+		[s replaceCharactersInRange:NSMakeRange(right, 1)
+						 withString:temp];
+		
+		left += 1;
+		right -= 1;
+	}
+}
+```
+
 </p></details>
