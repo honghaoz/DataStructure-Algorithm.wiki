@@ -461,11 +461,45 @@ class LengthLastWord {
 
 *****************************************************************************************************************
 #### [Palindrome Permutation](https://leetcode.com/problems/palindrome-permutation/)
-> 
+> Given a string, determine if a permutation of the string could form a palindrome.
+
+>
+```
+For example,
+"code" -> False, "aab" -> True, "carerac" -> True.
+```
+
+> Hint:
+- Consider the palindromes of odd vs even length. What difference do you notice?
+- Count the frequency of each character.
+- If each character occurs even number of times, then it must be a palindrome. How about character which occurs odd number of times?
 
 <details><summary>Solution Summary</summary><p>
 ```swift
 // Swift
+class Solution {
+    func canPermutePalindrome(_ s: String) -> Bool {
+		let s = [Character](s.characters)
+		var freq: [Character : Int] = [:]
+		var oddCount: Int = 0
+		
+		for i in 0..<s.count {
+		    freq[s[i]] = (freq[s[i]] ?? 0) + 1
+		}
+		
+		for (_, value) in freq {
+			if value % 2 == 1 {
+				oddCount += 1
+			}
+			
+			if oddCount >= 2 {
+				return false
+			}
+		}
+		
+		return true
+	}
+}
 ```
 </p></details>
 
