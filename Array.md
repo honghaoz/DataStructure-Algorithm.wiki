@@ -28,7 +28,7 @@
 24 | ✅ | [Spiral Matrix II](#spiral-matrix-ii)| Medium
 25 | ✅ | [Valid Sudoku](#valid-sudoku)| Easy
 26 | ✅ | [Set Matrix Zeroes](#set-matrix-zeroes) | Medium
-27 | ⛔️ | [Next Permutation](#next-permutation) | Medium
+27 | ✅ | [Next Permutation](#next-permutation) | Medium
 28 | ⛔️ | [Gas Station](#gas-station) | Medium
 29 | ✅ | [Sliding Window Maximum](#sliding-window-maximum)| Hard
 30 | ✅ | [Longest Consecutive Sequence](#longest-consecutive-sequence)| Hard
@@ -2052,8 +2052,63 @@ class Solution {
 *****************************************************************************************************************
 #### [Next Permutation](https://leetcode.com/problems/next-permutation/)
 
-<details><summary>Solution Summary</summary><p>
+> Implement next permutation, which rearranges numbers into the lexicographically next greater permutation of numbers.
+
+> If such arrangement is not possible, it must rearrange it as the lowest possible order (i.e., sorted in ascending order).
+
+> The replacement must be in-place, do not allocate extra memory.
+
+> 
+```
+Here are some examples. 
+Inputs are in the left-hand column and its corresponding outputs are in the right-hand column.
+1,2,3 → 1,3,2
+3,2,1 → 1,2,3
+1,1,5 → 1,5,1
+```
+
+<details><summary>A way needs to be memorized</summary><p>
 ```swift
+class Solution {
+    func nextPermutation(_ nums: inout [Int]) {
+        var k = -1 // the index that nums[k] < nums[k + 1]
+        for i in stride(from: nums.count - 2, to: -1, by: -1) {
+            if nums[i] < nums[i + 1] {
+                k = i
+                break
+            }
+        }
+        
+        // Descending order, just reverse it
+        if k == -1 {
+            nums.reverse()
+            return
+        }
+        
+        var l = -1 // the largest index that nums[l] > nums[k]
+        for i in stride(from: nums.count - 1, to: k, by: -1) {
+            if nums[i] > nums[k] {
+                l = i
+                break
+            }
+        }
+        
+        // Swap k and l
+        (nums[k], nums[l]) = (nums[l], nums[k])
+        // reverse from k + 1 to end
+        reverse(&nums, k + 1, nums.count)
+    }
+    
+    func reverse(_ nums: inout [Int], _ from: Int, _ to: Int) {
+        var left = from
+        var right = to - 1
+        while left < right {
+            (nums[left], nums[right]) = (nums[right], nums[left])
+            left += 1
+            right -= 1
+        }
+    }
+}
 ```
 </p></details>
 
