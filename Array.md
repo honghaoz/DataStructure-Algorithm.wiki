@@ -1958,8 +1958,84 @@ class Solution {
 *****************************************************************************************************************
 #### [Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/)
 
-<details><summary>Solution Summary</summary><p>
+<details><summary>Use first row and first col to record zeroes, also need to check whether the first row/col already has zero</summary><p>
 ```swift
+class Solution {
+    func setZeroes(_ matrix: inout [[Int]]) {
+        guard matrix.count > 0 else { return }
+        let m = matrix.count
+        guard matrix[0].count > 0 else { return }
+        let n = matrix[0].count
+        
+        var row0HasZero = false
+        var col0HasZero = false
+        
+        // check row0
+        for j in 0..<n {
+            if matrix[0][j] == 0 {
+                row0HasZero = true
+                break
+            }
+        }
+        
+        // check col0
+        for i in 0..<m {
+            if matrix[i][0] == 0 {
+                col0HasZero = true
+                break
+            }
+        }
+        
+        // check rest, update row0 and col0
+        for i in 0..<m {
+            for j in 0..<n {
+                if i == 0 || j == 0 {
+                    continue
+                }
+                
+                if matrix[i][j] == 0 {
+                    matrix[i][0] = 0
+                    matrix[0][j] = 0
+                }
+            }
+        }
+        
+        // update with row0
+        for j in 1..<n {
+            if matrix[0][j] == 0 {
+                // update the col
+                for i in 0..<m {
+                    matrix[i][j] = 0
+                }
+            }
+        }
+        
+        // update with col0
+        for i in 1..<m {
+            if matrix[i][0] == 0 {
+                // update the row
+                for j in 0..<n {
+                    matrix[i][j] = 0
+                }
+            }
+        }
+        
+        // update row0 if row0 has zero
+        if row0HasZero {
+            for j in 0..<n {
+                matrix[0][j] = 0
+            }
+        }
+        
+        // update col0 if col0 has zero
+        if col0HasZero {
+            for i in 0..<m {
+                matrix[i][0] = 0
+            }
+        }
+    }
+}
+
 ```
 </p></details>
 
