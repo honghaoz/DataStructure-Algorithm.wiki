@@ -2,7 +2,7 @@
 
  # | ✥ | Title | Difficulty 
 :-:|:-:| :---- | :--------: 
-1 | ⛔️ | [Valid Palindrome](#valid-palindrome) | Easy
+1 | ✅ | [Valid Palindrome](#valid-palindrome) | Easy
 2 | ✅ | [Count and Say](#count-and-say)| Easy
 3 | ✅ | [Flip Game](#flip-game)| Easy
 4 | ✅ | [Implement strStr()](#implement-strstr)| Easy
