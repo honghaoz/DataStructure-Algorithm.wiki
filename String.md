@@ -20,7 +20,8 @@
 16 | ✅ | [Word Pattern](#word-pattern)| Easy
 17 | ⛔️ | [Minimum Window Substring](#minimum-window-substring) | Hard
 18 | ✅ | [Text Justification](#text-justification)| Hard
-19 | ✅ | [Reverse Words in a String II](#reverse-words-in-a-string-ii) | Medium
+19 | ✅ | [Reverse Words in a String](#reverse-words-in-a-string) | Medium
+20 | ✅ | [Reverse Words in a String II](#reverse-words-in-a-string-ii) | Medium
 
 *****************************************************************************************************************
 #### [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/)
@@ -203,6 +204,16 @@
 </p></details>
 
 *****************************************************************************************************************
+#### [Reverse Words in a String](https://leetcode.com/problems/reverse-words-in-a-string/)
+> 
+
+<details><summary>Solution Summary</summary><p>
+```swift
+// Swift
+```
+</p></details>
+
+*****************************************************************************************************************
 #### [Reverse Words in a String II](https://leetcode.com/problems/reverse-words-in-a-string-ii/)
 
 > Given an input string, reverse the string word by word. A word is defined as a sequence of non-space characters.
@@ -220,7 +231,7 @@ return "blue is sky the".
 
 > Related problem: [Rotate Array](https://github.com/honghaoz/CrackingTheCodingInterview/wiki/Array#rotate-array)
 
-<details><summary>Solution Summary</summary><p>
+<details><summary>Reverse each word then reverse the whole string</summary><p>
 
 ```java
 // Java
