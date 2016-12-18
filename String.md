@@ -603,7 +603,7 @@ Return:
 
 > **Note**: All inputs will be in lower-case.
 
-<details><summary>Solution Summary</summary><p>
+<details><summary>Use sorted string as key, return values</summary><p>
 ```swift
 // Swift
 class Solution {
