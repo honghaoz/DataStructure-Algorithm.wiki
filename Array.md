@@ -2222,7 +2222,60 @@ class Solution {
 *****************************************************************************************************************
 #### [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/)
 
-<details><summary>Solution Summary</summary><p>
+> Given an unsorted array of integers, find the length of the longest consecutive elements sequence.
+
+>
+```
+For example,
+Given [100, 4, 200, 1, 3, 2],
+The longest consecutive elements sequence is [1, 2, 3, 4]. Return its length: 4.
+```
+
+> Your algorithm should run in O(n) complexity.
+
+<details><summary>For each num, expand to left and to right. Use a hash to help</summary><p>
 ```swift
+class Solution {
+    // Basic idea is use a hash to record whether the num is checked
+    // Then for each num, expand to right and expand to left, stops when it's checked or not in the dictionary
+    func longestConsecutive(_ nums: [Int]) -> Int {
+        // Use a hash to store whether this num has been checked
+        var checked: [Int : Bool] = [:] 
+        for i in 0..<nums.count {
+            checked[nums[i]] = false
+        }
+        
+        var res = 1
+        for i in 0..<nums.count {
+            // If current num has been checked, skip
+            if checked[nums[i]] == true {
+                continue
+            }
+            
+            // Include current num, the length is 1
+            var length = 1
+            
+            // Expand to right
+            var right = nums[i] + 1
+            while checked[right] == false { // nil or true won't continue
+                length += 1
+                checked[right] = true
+                right += 1
+            }
+            
+            // Expand to left
+            var left = nums[i] - 1
+            while checked[left] == false { // nil or true won't continue
+                length += 1
+                checked[left] = true
+                left -= 1
+            }
+            
+            res = max(res, length)
+        }
+        
+        return res
+    }
+}
 ```
 </p></details>
