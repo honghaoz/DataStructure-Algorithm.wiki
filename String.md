@@ -2,24 +2,24 @@
 
  # | ✥ | Title | Difficulty 
 :-:|:-:| :---- | :--------: 
-1 | ⛔️ | [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) | Easy
-2 | ✅ | [Count and Say](https://leetcode.com/problems/count-and-say/)| Easy
-3 | ✅ | [Flip Game](https://leetcode.com/problems/flip-game/)| Easy
-4 | ✅ | [Implement strStr()](https://leetcode.com/problems/implement-strstr/)| Easy
-5 | ✅ | [Isomorphic Strings](https://leetcode.com/problems/isomorphic-strings/)| Easy
-6 | ✅ | [Reverse String](https://leetcode.com/problems/reverse-string/)| Easy
-7 | ✅ | [Reverse Vowels of a String](https://leetcode.com/problems/reverse-vowels-of-a-string/)| Easy
-8 | ✅ | [Length of Last Word](https://leetcode.com/problems/length-of-last-word/)| Easy
-9 | ✅ | [Palindrome Permutation](https://leetcode.com/problems/palindrome-permutation/)| Easy
-10 | ✅ | [Valid Anagram](https://leetcode.com/problems/valid-anagram/)| Easy
-11 | ✅ | [Ransom Note](https://leetcode.com/problems/ransom-note/)| Easy
-12 | ✅ | [Group Anagrams](https://leetcode.com/problems/anagrams/)| Medium
-13 | ✅ | [Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/)| Easy
-14 | ✅ | [Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/) ★ | Medium
-15 | ⛔️ | [One Edit Distance](https://leetcode.com/problems/one-edit-distance/)| Medium
-16 | ✅ | [Word Pattern](https://leetcode.com/problems/word-pattern/)| Easy
-17 | ⛔️ | [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/) | Hard
-18 | ✅ | [Text Justification](https://leetcode.com/problems/text-justification/)| Hard
+1 | ⛔️ | [Valid Palindrome](#valid-palindrome) | Easy
+2 | ✅ | [Count and Say](#count-and-say)| Easy
+3 | ✅ | [Flip Game](#flip-game)| Easy
+4 | ✅ | [Implement strStr()](#implement-strstr)| Easy
+5 | ✅ | [Isomorphic Strings](#isomorphic-strings)| Easy
+6 | ✅ | [Reverse String](#reverse-string)| Easy
+7 | ✅ | [Reverse Vowels of a String](#reverse-vowels-of-a-string)| Easy
+8 | ✅ | [Length of Last Word](#length-of-last-word)| Easy
+9 | ✅ | [Palindrome Permutation](#palindrome-permutation)| Easy
+10 | ✅ | [Valid Anagram](#valid-anagram)| Easy
+11 | ✅ | [Ransom Note](#ransom-note)| Easy
+12 | ✅ | [Group Anagrams](#anagrams)| Medium
+13 | ✅ | [Longest Common Prefix](#longest-common-prefix)| Easy
+14 | ✅ | [Longest Substring Without Repeating Characters](#longest-substring-without-repeating-characters) ★ | Medium
+15 | ⛔️ | [One Edit Distance](#one-edit-distance)| Medium
+16 | ✅ | [Word Pattern](#word-pattern)| Easy
+17 | ⛔️ | [Minimum Window Substring](#minimum-window-substring) | Hard
+18 | ✅ | [Text Justification](#text-justification)| Hard
 19 | ✅ | [Reverse Words in a String II](#reverse-words-in-a-string-ii) | Medium
 
 *****************************************************************************************************************
@@ -33,7 +33,7 @@
 </p></details>
 
 *****************************************************************************************************************
-#### [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/)
+#### [Count and Say](https://leetcode.com/problems/count-and-say/)
 > 
 
 <details><summary>Solution Summary</summary><p>
@@ -43,7 +43,7 @@
 </p></details>
 
 *****************************************************************************************************************
-#### [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/)
+#### [Flip Game](https://leetcode.com/problems/flip-game/)
 > 
 
 <details><summary>Solution Summary</summary><p>
@@ -53,7 +53,147 @@
 </p></details>
 
 *****************************************************************************************************************
-#### [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/)
+#### [Implement strStr()](https://leetcode.com/problems/implement-strstr/)
+> 
+
+<details><summary>Solution Summary</summary><p>
+```swift
+// Swift
+```
+</p></details>
+
+*****************************************************************************************************************
+#### [Isomorphic Strings](https://leetcode.com/problems/isomorphic-strings/)
+> 
+
+<details><summary>Solution Summary</summary><p>
+```swift
+// Swift
+```
+</p></details>
+
+*****************************************************************************************************************
+#### [Reverse String](https://leetcode.com/problems/reverse-string/)
+> 
+
+<details><summary>Solution Summary</summary><p>
+```swift
+// Swift
+```
+</p></details>
+
+*****************************************************************************************************************
+#### [Reverse Vowels of a String](https://leetcode.com/problems/reverse-vowels-of-a-string/)
+> 
+
+<details><summary>Solution Summary</summary><p>
+```swift
+// Swift
+```
+</p></details>
+
+*****************************************************************************************************************
+#### [Length of Last Word](https://leetcode.com/problems/length-of-last-word/)
+> 
+
+<details><summary>Solution Summary</summary><p>
+```swift
+// Swift
+```
+</p></details>
+
+*****************************************************************************************************************
+#### [Palindrome Permutation](https://leetcode.com/problems/palindrome-permutation/)
+> 
+
+<details><summary>Solution Summary</summary><p>
+```swift
+// Swift
+```
+</p></details>
+
+*****************************************************************************************************************
+#### [Valid Anagram](https://leetcode.com/problems/valid-anagram/)
+> 
+
+<details><summary>Solution Summary</summary><p>
+```swift
+// Swift
+```
+</p></details>
+
+*****************************************************************************************************************
+#### [Ransom Note](https://leetcode.com/problems/ransom-note/)
+> 
+
+<details><summary>Solution Summary</summary><p>
+```swift
+// Swift
+```
+</p></details>
+
+*****************************************************************************************************************
+#### [Group Anagrams](https://leetcode.com/problems/anagrams/)
+> 
+
+<details><summary>Solution Summary</summary><p>
+```swift
+// Swift
+```
+</p></details>
+
+*****************************************************************************************************************
+#### [Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/)
+> 
+
+<details><summary>Solution Summary</summary><p>
+```swift
+// Swift
+```
+</p></details>
+
+*****************************************************************************************************************
+#### [Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
+> 
+
+<details><summary>Solution Summary</summary><p>
+```swift
+// Swift
+```
+</p></details>
+
+*****************************************************************************************************************
+#### [One Edit Distance](https://leetcode.com/problems/one-edit-distance/)
+> 
+
+<details><summary>Solution Summary</summary><p>
+```swift
+// Swift
+```
+</p></details>
+
+*****************************************************************************************************************
+#### [Word Pattern](https://leetcode.com/problems/word-pattern/)
+> 
+
+<details><summary>Solution Summary</summary><p>
+```swift
+// Swift
+```
+</p></details>
+
+*****************************************************************************************************************
+#### [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/)
+> 
+
+<details><summary>Solution Summary</summary><p>
+```swift
+// Swift
+```
+</p></details>
+
+*****************************************************************************************************************
+#### [Text Justification](https://leetcode.com/problems/text-justification/)
 > 
 
 <details><summary>Solution Summary</summary><p>
