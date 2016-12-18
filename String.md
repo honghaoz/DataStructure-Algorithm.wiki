@@ -732,11 +732,152 @@ class Solution {
 
 *****************************************************************************************************************
 #### [Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
-> 
+> Given a string, find the length of the longest substring without repeating characters.
 
-<details><summary>Solution Summary</summary><p>
+>
+```
+Examples:
+Given "abcabcbb", the answer is "abc", which the length is 3.
+Given "bbbbb", the answer is "b", with the length of 1.
+Given "pwwkew", the answer is "wke", with the length of 3. Note that the answer must be a substring, "pwke" is a subsequence and not a substring.
+```
+
+<details><summary>DP solution</summary><p>
 ```swift
 // Swift
+class Solution {
+    // DP simplified
+    func lengthOfLongestSubstring(_ s: String) -> Int {
+        let chars = Array(s.characters)
+        if chars.count == 0 {
+            return 0
+        }
+        
+        var dict = [Character : Int]() // character to index
+        
+        var res: Int = 1
+        var len: Int = 1
+        dict[chars[0]] = 0
+        for i in 1..<chars.count {
+            if let previousIndex = dict[chars[i]] {
+                len = min(len + 1, i - previousIndex)
+            }
+            else {
+                len += 1
+            }
+            dict[chars[i]] = i
+            res = max(res, len)
+        }
+        
+        return res
+    }
+    
+    // DP
+    func lengthOfLongestSubstringDP(_ s: String) -> Int {
+        let chars = Array(s.characters)
+        if chars.count == 0 {
+            return 0
+        }
+        
+        var s = [Int : Int]() // s[i] stands for longest substring ends at index i
+        var dict = [Character : Int]() // character to index
+        
+        s[0] = 1
+        dict[chars[0]] = 0
+        for i in 1..<chars.count {
+            if let previousIndex = dict[chars[i]] {
+                s[i] = min(s[i - 1]! + 1, i - previousIndex)
+            }
+            else {
+                s[i] = s[i - 1]! + 1
+            }
+            dict[chars[i]] = i
+        }
+        
+        return s.values.max()!
+    }
+}
+```
+</p></details>
+
+<details><summary>Other historical solutions</summary><p>
+```swift
+// Swift
+class Solution {
+    func lengthOfLongestSubstring3(_ s: String) -> Int {
+        guard s.isEmpty == false else { return 0 }
+		let s = [Character](s.characters)
+		var i = 0
+		var j = 0
+		var dict = [Character : Int]()
+		var res = 0
+		
+		while i < s.count && j < s.count {
+		    // If there's existing index and existing index is greater than i
+			if let prevJIndex = dict[s[j]], prevJIndex >= i {
+				i = max(i, prevJIndex) + 1
+			}
+			dict[s[j]] = j
+			res = max(res, j - i + 1)
+			j += 1
+		}
+		return res
+    }
+    
+    func lengthOfLongestSubstring2(_ s: String) -> Int {
+        guard s.isEmpty == false else { return 0 }
+        var i = 0
+        var j = 0
+        let s = [Character](s.characters)
+        var res = 0
+        
+        var set = Set<Character>()
+        while i <  s.count && j < s.count {
+            if set.contains(s[j]) {
+                set.remove(s[i])
+                i += 1
+            } else {
+                set.insert(s[j])
+                res = max(res, j - i + 1)
+                j += 1
+            }
+        }
+        return res
+    }
+    
+    func lengthOfLongestSubstring1(_ s: String) -> Int {
+        guard s.isEmpty == false else { return 0 }
+        let s = [Character](s.characters)
+        var i = 0
+        var j = i + 1
+        var max = 1
+        var pos: [Character : Int] = [s[0] : 0]
+       
+        while j < s.count {
+            // if find duplicated
+            if let existedIndex = pos[s[j]] {
+                if s[i] == s[j] {
+                    i += 1
+                } else {
+                    for (k, v) in pos {
+                        if v <= existedIndex {
+                            pos.removeValue(forKey: k)
+                        }
+                    }
+                    i = existedIndex + 1
+                }
+            }
+            
+            if j - i + 1 > max {
+                max = j - i + 1
+            }
+            pos[s[j]] = j
+            j += 1
+        }
+        
+        return max
+    }
+}
 ```
 </p></details>
 
