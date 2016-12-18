@@ -508,11 +508,31 @@ class Solution {
 
 *****************************************************************************************************************
 #### [Valid Anagram](https://leetcode.com/problems/valid-anagram/)
-> 
+> Given two strings s and t, write a function to determine if t is an anagram of s.
 
-<details><summary>Solution Summary</summary><p>
+>
+```
+For example,
+s = "anagram", t = "nagaram", return true.
+s = "rat", t = "car", return false.
+```
+
+> **Note**:
+You may assume the string contains only lowercase alphabets.
+
+> **Follow up**:
+What if the inputs contain unicode characters? How would you adapt your solution to such case?
+
+<details><summary>Sorted and compare</summary><p>
 ```swift
 // Swift
+class Solution {
+    func isAnagram(_ s: String, _ t: String) -> Bool {
+        let s = [Character](s.characters)
+        let t = [Character](t.characters)
+        return s.sorted() == t.sorted()
+    }
+}
 ```
 </p></details>
 
