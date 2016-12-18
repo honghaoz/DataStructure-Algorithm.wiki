@@ -27,9 +27,59 @@
 #### [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/)
 > 
 
-<details><summary>Solution Summary</summary><p>
+<details><summary>process to lowercased, scan from left and right, skip if not alphanumeric</summary><p>
 ```swift
 // Swift
+class Solution {
+    func isPalindrome(_ s: String) -> Bool {
+        var chars = Array(s.lowercased().characters)
+
+        var left = 0
+        var right = chars.count - 1
+        while left < right {
+            while !chars[left].isAlphanumeric && left < right {
+                left += 1
+            }
+            
+            while !chars[right].isAlphanumeric && left < right {
+                right -= 1
+            }
+            
+            if chars[left] == chars[right] {
+                left += 1
+                right -= 1
+            } else {
+                return false
+            }
+        }
+        
+        return true
+    }
+}
+
+extension Character {
+    var value: UInt32? {
+        return String(self).unicodeScalars.first?.value
+    }
+    
+    // var isAlphanumeric: Bool {
+    //     guard let value = self.value else { return false }
+    //     return 
+    //     ("a".unicodeScalars.first!.value <= value && value <= "z".unicodeScalars.first!.value)
+    //     ||
+    //     ("A".unicodeScalars.first!.value <= value && value <= "Z".unicodeScalars.first!.value)
+    //     ||
+    //     ("0".unicodeScalars.first!.value <= value && value <= "9".unicodeScalars.first!.value)
+    // }
+    
+    var isAlphanumeric: Bool {
+        guard let char = String(self).unicodeScalars.first else {
+            fatalError("Character is invalid")
+        }
+  
+        return CharacterSet.alphanumerics.contains(char)
+    }
+}
 ```
 </p></details>
 
