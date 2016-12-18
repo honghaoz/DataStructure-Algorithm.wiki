@@ -22,6 +22,9 @@
 18 | ✅ | [Text Justification](#text-justification)| Hard
 19 | ✅ | [Reverse Words in a String](#reverse-words-in-a-string) | Medium
 20 | ✅ | [Reverse Words in a String II](#reverse-words-in-a-string-ii) | Medium
+21 | ⛔️ | [Add Strings](#add-strings) | Easy
+22 | ⛔️ | [Multiply Strings](#multiply-strings) | Medium
+
 
 *****************************************************************************************************************
 #### [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/)
@@ -698,4 +701,26 @@ public class Solution {
 }
 ```
 
+</p></details>
+
+
+*****************************************************************************************************************
+#### [Add Strings](https://leetcode.com/problems/add-strings/)
+> 
+
+<details><summary>Solution Summary</summary><p>
+```swift
+// Swift
+```
+</p></details>
+
+
+*****************************************************************************************************************
+#### [Multiply Strings](https://leetcode.com/problems/multiply-strings/)
+> 
+
+<details><summary>Solution Summary</summary><p>
+```swift
+// Swift
+```
 </p></details>
