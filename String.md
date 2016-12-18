@@ -401,11 +401,61 @@ class Solution {
 
 *****************************************************************************************************************
 #### [Length of Last Word](https://leetcode.com/problems/length-of-last-word/)
-> 
+> Given a string s consists of upper/lower-case alphabets and empty space characters ' ', return the length of last word in the string.
 
-<details><summary>Solution Summary</summary><p>
+> If the last word does not exist, return 0.
+
+> **Note**: A word is defined as a character sequence consists of non-space characters only.
+
+>
+```
+For example, 
+Given s = "Hello World",
+return 5.
+```
+
+<details><summary>Spilt by " ", get last count</summary><p>
 ```swift
 // Swift
+class Solution {
+    func lengthOfLastWord(_ s: String) -> Int {
+        return s.characters.split(separator: " ").last?.count ?? 0
+    }
+}
+```
+</p></details>
+
+<details><summary>Scan from end</summary><p>
+```swift
+// Swift
+class LengthLastWord {
+    func lengthOfLastWord(s: String) -> Int {
+        var res = 0
+        var sChars = [Character](s.characters)
+        
+        guard sChars.count != 0 else {
+            return 0
+        }
+        
+        for i in (0 ... sChars.count - 1).reverse() {
+            if res == 0 {
+                if sChars[i] == " " {
+                    continue
+                } else {
+                    res += 1
+                }
+            } else {
+                if sChars[i] == " " {
+                    break
+                } else {
+                    res += 1
+                }
+            }
+        }
+        
+        return res
+    }
+}
 ```
 </p></details>
 
