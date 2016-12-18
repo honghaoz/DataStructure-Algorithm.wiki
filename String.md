@@ -323,11 +323,26 @@ class Solution {
 
 *****************************************************************************************************************
 #### [Reverse String](https://leetcode.com/problems/reverse-string/)
-> 
+> Write a function that takes a string as input and returns the string reversed.
 
-<details><summary>Solution Summary</summary><p>
+>
+```
+Example:
+Given s = "hello", return "olleh".
+```
+
+<details><summary>Straightforward solution</summary><p>
 ```swift
 // Swift
+class Solution {
+    func reverseString(_ s: String) -> String {
+        var s = [Character](s.characters)
+		for i in 0..<s.count / 2 {
+			(s[i], s[s.count - 1 - i]) = (s[s.count - 1 - i], s[i])
+		}
+		return String(s)
+    }
+}
 ```
 </p></details>
 
