@@ -290,6 +290,35 @@ class Solution {
     }
 }
 ```
+
+A better way
+```swift
+// Swift
+class Solution {
+    func isIsomorphic(_ s: String, _ t: String) -> Bool {
+        let s = [Character](s.characters)
+		let t = [Character](t.characters)
+		if s.count != t.count {
+		    return false
+		}
+		
+		var sDict = [Character : Character]()
+		var tDict = [Character : Character]()
+		
+		for i in 0..<s.count {
+		    if sDict[s[i]] == nil && tDict[t[i]] == nil {
+		        sDict[s[i]] = t[i]
+		        tDict[t[i]] = s[i]
+		    }
+		    else if sDict[s[i]] != t[i] || tDict[t[i]] != s[i] {
+		        return false
+		    }
+		}
+		
+		return true
+    }
+}
+```
 </p></details>
 
 *****************************************************************************************************************
