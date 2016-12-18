@@ -348,9 +348,52 @@ class Solution {
 
 *****************************************************************************************************************
 #### [Reverse Vowels of a String](https://leetcode.com/problems/reverse-vowels-of-a-string/)
-> 
+> Write a function that takes a string as input and reverse only the vowels of a string.
 
-<details><summary>Solution Summary</summary><p>
+>
+```
+Example 1:
+Given s = "hello", return "holle".
+```
+
+>
+```
+Example 2:
+Given s = "leetcode", return "leotcede".
+```
+
+> **Note**:
+The vowels does not include the letter "y".
+
+<details><summary>Get indices of vowels and reverse it</summary><p>
+```swift
+// Swift
+class Solution {
+    func reverseVowels(_ s: String) -> String {
+        var s = [Character](s.characters)
+        var vowelsIndices: [Int] = []
+        
+        for (index, char) in s.enumerated() {
+            if char == "a" || char == "e" || char == "i" || char == "o" || char == "u" ||
+            char == "A" || char == "E" || char == "I" || char == "O" || char == "U" 
+            {
+                vowelsIndices.append(index)
+            }
+        }
+        
+        for i in 0..<vowelsIndices.count / 2 {
+            let left = vowelsIndices[i]
+            let right = vowelsIndices[vowelsIndices.count - 1 - i]
+            (s[left], s[right]) = (s[right], s[left])
+        }
+        
+        return String(s)
+    }
+}
+```
+</p></details>
+
+<details><summary>Use two pointers, left and right, skip if needed. Just like [ValidPalindrome](#valid-palindrome)</summary><p>
 ```swift
 // Swift
 ```
