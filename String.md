@@ -164,7 +164,7 @@ For example, given s = "++++", after one move, it may become one of the followin
 
 > If there is no valid move, return an empty list [].
 
-<details><summary>Solution Summary</summary><p>
+<details><summary>Go through from left to right, if meet two consequent "--", flip</summary><p>
 ```swift
 // Swift
 class Solution {
