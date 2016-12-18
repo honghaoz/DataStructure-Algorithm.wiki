@@ -13,7 +13,7 @@
 9 | ✅ | [Palindrome Permutation](#palindrome-permutation)| Easy
 10 | ✅ | [Valid Anagram](#valid-anagram)| Easy
 11 | ✅ | [Ransom Note](#ransom-note)| Easy
-12 | ✅ | [Group Anagrams](#anagrams)| Medium
+12 | ✅ | [Group Anagrams](#group-anagrams)| Medium
 13 | ✅ | [Longest Common Prefix](#longest-common-prefix)| Easy
 14 | ✅ | [Longest Substring Without Repeating Characters](#longest-substring-without-repeating-characters) ★ | Medium
 15 | ⛔️ | [One Edit Distance](#one-edit-distance)| Medium
