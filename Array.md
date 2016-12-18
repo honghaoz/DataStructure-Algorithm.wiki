@@ -2124,7 +2124,7 @@ class Solution {
 > **Note**:
 The solution is guaranteed to be unique.
 
-<details><summary>Solution Summary</summary><p>
+<details><summary>A way needs to be memorized</summary><p>
 ```swift
 class Solution {
     func canCompleteCircuit(_ gas: [Int], _ cost: [Int]) -> Int {
