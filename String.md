@@ -2,7 +2,65 @@
 
  # | ✥ | Title | Difficulty 
 :-:|:-:| :---- | :--------: 
-1 | ✅ | [Reverse Words in a String II](#reverse-words-in-a-string-ii) | Medium
+1 | ⛔️ | [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) | Easy
+2 | ✅ | [Count and Say](https://leetcode.com/problems/count-and-say/)| Easy
+3 | ✅ | [Flip Game](https://leetcode.com/problems/flip-game/)| Easy
+4 | ✅ | [Implement strStr()](https://leetcode.com/problems/implement-strstr/)| Easy
+5 | ✅ | [Isomorphic Strings](https://leetcode.com/problems/isomorphic-strings/)| Easy
+6 | ✅ | [Reverse String](https://leetcode.com/problems/reverse-string/)| Easy
+7 | ✅ | [Reverse Vowels of a String](https://leetcode.com/problems/reverse-vowels-of-a-string/)| Easy
+8 | ✅ | [Length of Last Word](https://leetcode.com/problems/length-of-last-word/)| Easy
+9 | ✅ | [Palindrome Permutation](https://leetcode.com/problems/palindrome-permutation/)| Easy
+10 | ✅ | [Valid Anagram](https://leetcode.com/problems/valid-anagram/)| Easy
+11 | ✅ | [Ransom Note](https://leetcode.com/problems/ransom-note/)| Easy
+12 | ✅ | [Group Anagrams](https://leetcode.com/problems/anagrams/)| Medium
+13 | ✅ | [Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/)| Easy
+14 | ✅ | [Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/) ★ | Medium
+15 | ⛔️ | [One Edit Distance](https://leetcode.com/problems/one-edit-distance/)| Medium
+16 | ✅ | [Word Pattern](https://leetcode.com/problems/word-pattern/)| Easy
+17 | ⛔️ | [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/) | Hard
+18 | ✅ | [Text Justification](https://leetcode.com/problems/text-justification/)| Hard
+19 | ✅ | [Reverse Words in a String II](#reverse-words-in-a-string-ii) | Medium
+
+*****************************************************************************************************************
+#### [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/)
+> 
+
+<details><summary>Solution Summary</summary><p>
+```swift
+// Swift
+```
+</p></details>
+
+*****************************************************************************************************************
+#### [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/)
+> 
+
+<details><summary>Solution Summary</summary><p>
+```swift
+// Swift
+```
+</p></details>
+
+*****************************************************************************************************************
+#### [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/)
+> 
+
+<details><summary>Solution Summary</summary><p>
+```swift
+// Swift
+```
+</p></details>
+
+*****************************************************************************************************************
+#### [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/)
+> 
+
+<details><summary>Solution Summary</summary><p>
+```swift
+// Swift
+```
+</p></details>
 
 *****************************************************************************************************************
 #### [Reverse Words in a String II](https://leetcode.com/problems/reverse-words-in-a-string-ii/)
