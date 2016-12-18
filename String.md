@@ -39,7 +39,7 @@ Have you consider that the string might be empty? This is a good question to ask
 
 > For the purpose of this problem, we define empty string as valid palindrome.
 
-<details><summary>process to lowercased, scan from left and right, skip if not alphanumeric</summary><p>
+<details><summary>Process to lowercased, scan from left and right, skip if not alphanumeric</summary><p>
 ```swift
 // Swift
 class Solution {
@@ -97,11 +97,52 @@ extension Character {
 
 *****************************************************************************************************************
 #### [Count and Say](https://leetcode.com/problems/count-and-say/)
-> 
+> The count-and-say sequence is the sequence of integers beginning as follows:
+1, 11, 21, 1211, 111221, ...
 
-<details><summary>Solution Summary</summary><p>
+>
+```
+1 is read off as "one 1" or 11.
+11 is read off as "two 1s" or 21.
+21 is read off as "one 2, then one 1" or 1211.
+Given an integer n, generate the nth sequence.
+```
+
+> **Note**: The sequence of integers will be represented as a string.
+
+<details><summary>Iterate and count</summary><p>
 ```swift
 // Swift
+class Solution {
+    func countAndSay(_ n: Int) -> String {
+		var res = ""
+		guard n > 0 else { return res }
+		
+		res = "1"
+		for _ in 1..<n {
+			let resChars = [Character](res.characters)
+			var nextString = ""
+			var lastChar = resChars[0]
+			var count = 1
+			var j = 1
+			while j < resChars.count {
+				if resChars[j] == lastChar {
+					count += 1
+				} else {
+					nextString += "\(count)\(lastChar)"
+					count = 1
+				}
+				
+				lastChar = resChars[j]
+				j += 1
+			}
+			nextString += "\(count)\(lastChar)"
+			res = nextString
+		}
+		
+		return res
+	}
+}
 ```
 </p></details>
 
