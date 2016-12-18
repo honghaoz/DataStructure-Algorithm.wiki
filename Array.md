@@ -29,7 +29,7 @@
 25 | ✅ | [Valid Sudoku](#valid-sudoku)| Easy
 26 | ✅ | [Set Matrix Zeroes](#set-matrix-zeroes) | Medium
 27 | ✅ | [Next Permutation](#next-permutation) | Medium
-28 | ⛔️ | [Gas Station](#gas-station) | Medium
+28 | ✅ | [Gas Station](#gas-station) | Medium
 29 | ✅ | [Sliding Window Maximum](#sliding-window-maximum)| Hard
 30 | ✅ | [Longest Consecutive Sequence](#longest-consecutive-sequence)| Hard
 
@@ -2115,8 +2115,41 @@ class Solution {
 *****************************************************************************************************************
 #### [Gas Station](https://leetcode.com/problems/gas-station/)
 
+> There are N gas stations along a circular route, where the amount of gas at station i is gas[i].
+
+> You have a car with an unlimited gas tank and it costs cost[i] of gas to travel from station i to its next station (i+1). You begin the journey with an empty tank at one of the gas stations.
+
+> Return the starting gas station's index if you can travel around the circuit once, otherwise return -1.
+
+> **Note**:
+The solution is guaranteed to be unique.
+
 <details><summary>Solution Summary</summary><p>
 ```swift
+class Solution {
+    func canCompleteCircuit(_ gas: [Int], _ cost: [Int]) -> Int {
+        let count = gas.count
+        if count == 0 {
+            return -1
+        }
+        
+        var start = count - 1
+        var end = 0
+        var sum = gas[start] - cost[start]
+        while start > end {
+            if sum >= 0 {
+                sum += gas[end] - cost[end]
+                end += 1
+            }
+            else {
+                start -= 1
+                sum += gas[start] - cost[start]
+            }
+        }
+        
+        return sum >= 0 ? start : -1
+    }
+}
 ```
 </p></details>
 
