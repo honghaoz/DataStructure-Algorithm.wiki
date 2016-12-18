@@ -27,7 +27,7 @@
 23 | ✅ | [Spiral Matrix](#spiral-matrix)| Medium
 24 | ✅ | [Spiral Matrix II](#spiral-matrix-ii)| Medium
 25 | ✅ | [Valid Sudoku](#valid-sudoku)| Easy
-26 | ⛔️ | [Set Matrix Zeroes](#set-matrix-zeroes) | Medium
+26 | ✅ | [Set Matrix Zeroes](#set-matrix-zeroes) | Medium
 27 | ⛔️ | [Next Permutation](#next-permutation) | Medium
 28 | ⛔️ | [Gas Station](#gas-station) | Medium
 29 | ✅ | [Sliding Window Maximum](#sliding-window-maximum)| Hard
@@ -1957,6 +1957,16 @@ class Solution {
 
 *****************************************************************************************************************
 #### [Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/)
+
+> Given a m x n matrix, if an element is 0, set its entire row and column to 0. Do it in place.
+
+> click to show follow up.
+
+> Follow up:
+- Did you use extra space?
+- A straight forward solution using O(mn) space is probably a bad idea.
+- A simple improvement uses O(m + n) space, but still not the best solution.
+- Could you devise a constant space solution?
 
 <details><summary>Use first row and first col to record zeroes, also need to check whether the first row/col already has zero</summary><p>
 ```swift
