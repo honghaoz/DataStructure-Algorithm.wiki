@@ -20,7 +20,7 @@
 16 | ✅ | [Word Pattern](#word-pattern)| Easy
 17 | ✅ | [Minimum Window Substring](#minimum-window-substring) | Hard
 18 | ✅ | [Text Justification](#text-justification)| Hard
-19 | ✅ | [Reverse Words in a String](#reverse-words-in-a-string) | Medium
+19 | ⛔️ | [Reverse Words in a String](#reverse-words-in-a-string) | Medium
 20 | ✅ | [Reverse Words in a String II](#reverse-words-in-a-string-ii) | Medium
 21 | ⛔️ | [Add Strings](#add-strings) | Easy
 22 | ⛔️ | [Multiply Strings](#multiply-strings) | Medium
