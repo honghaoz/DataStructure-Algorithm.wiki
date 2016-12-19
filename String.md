@@ -15,7 +15,7 @@
 11 | ✅ | [Ransom Note](#ransom-note)| Easy
 12 | ✅ | [Group Anagrams](#group-anagrams)| Medium
 13 | ✅ | [Longest Common Prefix](#longest-common-prefix)| Easy
-14 | ✅ | [Longest Substring Without Repeating Characters](#longest-substring-without-repeating-characters) ★ | Medium
+14 | ✅ | [Longest Substring Without Repeating Characters](#longest-substring-without-repeating-characters) | Medium
 15 | ⛔️ | [One Edit Distance](#one-edit-distance)| Medium
 16 | ✅ | [Word Pattern](#word-pattern)| Easy
 17 | ⛔️ | [Minimum Window Substring](#minimum-window-substring) | Hard
@@ -883,11 +883,128 @@ class Solution {
 
 *****************************************************************************************************************
 #### [One Edit Distance](https://leetcode.com/problems/one-edit-distance/)
-> 
+> Given two strings S and T, determine if they are both one edit distance apart.
 
-<details><summary>Solution Summary</summary><p>
+<details><summary>Solution 1</summary><p>
 ```swift
 // Swift
+class Solution {
+    func isOneEditDistance(_ s: String, _ t: String) -> Bool {
+        let s = Array(s.characters)
+        let t = Array(t.characters)
+        
+        if abs(s.count - t.count) > 1 {
+            return false
+        }
+        
+        // delete
+        // s: a b c  |  a b c
+        // t: a   c  |  a b
+        if s.count > t.count {
+            var p1 = 0
+            var p2 = 0
+            while p1 < s.count && p2 < t.count {
+                if s[p1] != t[p2] {
+                    if p1 == p2 + 1 {
+                        return false
+                    }
+                    else {
+                        p1 += 1
+                        continue
+                    }
+                }
+                p1 += 1
+                p2 += 1
+            }
+            return true
+        }
+        
+        // add
+        // s: a   b c  |  a b c
+        // t: a x b c  |  a b c x
+        else if s.count < t.count {
+            var p1 = 0
+            var p2 = 0
+            while p1 < s.count && p2 < t.count {
+                if s[p1] != t[p2] {
+                    if p2 == p1 + 1 {
+                        return false
+                    }
+                    else {
+                        p2 += 1
+                        continue
+                    }
+                }
+                p1 += 1
+                p2 += 1
+            }
+            return true
+        }
+        
+        // replace
+        // s: a x c
+        // t: a y c
+        else {
+            var foundDiff = false
+            for i in 0..<s.count {
+                if s[i] != t[i] {
+                    if foundDiff == true {
+                        return false
+                    }
+                    else {
+                        foundDiff = true
+                    }
+                }
+            }
+            return foundDiff
+        }
+    }
+}
+```
+</p></details>
+
+<details><summary>Solution 2</summary><p>
+```swift
+// Swift
+class Solution {
+    func isOneEditDistance(_ s: String, _ t: String) -> Bool {
+        let s = Array(s.characters)
+        let t = Array(t.characters)
+        
+        if abs(s.count - t.count) > 1 {
+            return false
+        }
+        
+        // delete
+        // s: a b c  |  a b c
+        // t: a   c  |  a b
+        
+        // add
+        // s: a   b c  |  a b c
+        // t: a x b c  |  a b c x
+        
+        // replace
+        // s: a x c
+        // t: a y c
+        for i in 0..<min(s.count, t.count) {
+            if s[i] != t[i] {
+                // if not equal, compare rest string
+                if s.count > t.count {
+                    return s[i + 1..<s.count] == t[i..<t.count]
+                }
+                else if s.count < t.count {
+                    return s[i..<s.count] == t[i + 1..<t.count]
+                }
+                else {
+                    return s[i + 1..<s.count] == t[i + 1..<t.count]
+                }
+            }
+        }
+        
+        // One string has zero length, difference must be 1
+        return abs(s.count - t.count) == 1
+    }
+}
 ```
 </p></details>
 
