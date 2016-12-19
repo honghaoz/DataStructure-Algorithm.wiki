@@ -1072,7 +1072,7 @@ Minimum window is "BANC".
 - If there is no such window in S that covers all characters in T, return the empty string "".
 - If there are multiple such windows, you are guaranteed that there will always be only one unique minimum window in S.
 
-<details><summary>Solution Summary</summary><p>
+<details><summary>Use two pointers to slide window (increase end to find a valid window, decrease start to find the min window), use words frequency dict to help checking whether t is still in the window</summary><p>
 ```swift
 // Swift
 class Solution {
