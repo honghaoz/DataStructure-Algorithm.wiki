@@ -18,7 +18,7 @@
 14 | ✅ | [Longest Substring Without Repeating Characters](#longest-substring-without-repeating-characters) | Medium
 15 | ✅ | [One Edit Distance](#one-edit-distance)| Medium
 16 | ✅ | [Word Pattern](#word-pattern)| Easy
-17 | ⛔️ | [Minimum Window Substring](#minimum-window-substring) | Hard
+17 | ✅ | [Minimum Window Substring](#minimum-window-substring) | Hard
 18 | ✅ | [Text Justification](#text-justification)| Hard
 19 | ✅ | [Reverse Words in a String](#reverse-words-in-a-string) | Medium
 20 | ✅ | [Reverse Words in a String II](#reverse-words-in-a-string-ii) | Medium
@@ -1058,11 +1058,94 @@ class Solution {
 
 *****************************************************************************************************************
 #### [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/)
-> 
+> Given a string S and a string T, find the minimum window in S which will contain all the characters in T in complexity O(n).
+
+>
+```
+For example,
+S = "ADOBECODEBANC"
+T = "ABC"
+Minimum window is "BANC".
+```
+
+> **Note**:
+- If there is no such window in S that covers all characters in T, return the empty string "".
+- If there are multiple such windows, you are guaranteed that there will always be only one unique minimum window in S.
 
 <details><summary>Solution Summary</summary><p>
 ```swift
 // Swift
+class Solution {
+    
+    // 1. Use two pointers: start and end to represent a window.
+    // 2. Move end to find a valid window.
+    // 3. When a valid window is found, move start to find a smaller window.
+    func minWindow(_ s: String, _ t: String) -> String {
+        let s = Array(s.characters)
+        let t = Array(t.characters)
+        
+        // edge case
+        if s.count < t.count { return "" }
+        
+        var start = 0 // window start index
+        var end = 0 // window end index (non-inclusive)
+        var charsToMatch = t.count // count of chars to match
+        var freq = [Character : Int]() // frequency of chars in t
+        for char in t {
+            if let count = freq[char] {
+                freq[char] = count + 1
+            }
+            else {
+                freq[char] = 1
+            }
+        }
+        
+        // results
+        var windowStart = -1
+        var windowLength = Int.max
+        
+        while end < s.count {
+            // move end, to increase window
+            if let count = freq[s[end]] {
+                // if count to match for this char is postive, decrease charsToMatch
+                if count > 0 {
+                    charsToMatch -= 1
+                }
+                
+                // char count could be negative, which means duplicated char matched
+                freq[s[end]] = count - 1
+            }
+            
+            end += 1
+            
+            // if now is a valid window (charsToMatch now is 0), move start to decrease start
+            while charsToMatch == 0 {
+                // Update window if needed
+                if windowLength > (end - start) {
+                    windowStart = start
+                    windowLength = end - start
+                }
+                
+                if let count = freq[s[start]] {
+                    freq[s[start]] = count + 1
+                    
+                    // if char freq is positive, needs to increase charsToMatch
+                    if count + 1 > 0 {
+                        charsToMatch += 1
+                    }
+                }
+                
+                start += 1
+            }
+        }
+        
+        if windowStart != -1 {
+            return String(s[windowStart..<windowStart + windowLength])
+        } else {
+            return ""
+        }
+    }
+}
 ```
 </p></details>
 
