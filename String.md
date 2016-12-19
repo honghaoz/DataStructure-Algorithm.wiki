@@ -16,7 +16,7 @@
 12 | ✅ | [Group Anagrams](#group-anagrams)| Medium
 13 | ✅ | [Longest Common Prefix](#longest-common-prefix)| Easy
 14 | ✅ | [Longest Substring Without Repeating Characters](#longest-substring-without-repeating-characters) | Medium
-15 | ⛔️ | [One Edit Distance](#one-edit-distance)| Medium
+15 | ✅ | [One Edit Distance](#one-edit-distance)| Medium
 16 | ✅ | [Word Pattern](#word-pattern)| Easy
 17 | ⛔️ | [Minimum Window Substring](#minimum-window-substring) | Hard
 18 | ✅ | [Text Justification](#text-justification)| Hard
@@ -885,7 +885,7 @@ class Solution {
 #### [One Edit Distance](https://leetcode.com/problems/one-edit-distance/)
 > Given two strings S and T, determine if they are both one edit distance apart.
 
-<details><summary>Solution 1</summary><p>
+<details><summary>Check for three cases</summary><p>
 ```swift
 // Swift
 class Solution {
@@ -963,7 +963,7 @@ class Solution {
 ```
 </p></details>
 
-<details><summary>Solution 2</summary><p>
+<details><summary>Check in one iteration</summary><p>
 ```swift
 // Swift
 class Solution {
