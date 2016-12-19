@@ -1010,11 +1010,49 @@ class Solution {
 
 *****************************************************************************************************************
 #### [Word Pattern](https://leetcode.com/problems/word-pattern/)
-> 
+> Given a pattern and a string str, find if str follows the same pattern.
 
-<details><summary>Solution Summary</summary><p>
+> Here follow means a full match, such that there is a bijection between a letter in pattern and a non-empty word in str.
+
+>
+```
+Examples:
+pattern = "abba", str = "dog cat cat dog" should return true.
+pattern = "abba", str = "dog cat cat fish" should return false.
+pattern = "aaaa", str = "dog cat cat dog" should return false.
+pattern = "abba", str = "dog dog dog dog" should return false.
+```
+
+> **Notes**:
+You may assume pattern contains only lowercase letters, and str contains lowercase letters separated by a single space.
+
+<details><summary>Proces two strings to numbered pattern, compare numbered pattern</summary><p>
 ```swift
 // Swift
+class Solution {
+    func wordPattern(_ pattern: String, _ str: String) -> Bool {
+        // Process pattern
+        let pattern = pattern.characters.map { String($0) }
+        // Process str
+		let strs = str.characters.split(separator: " ").map { String($0) }
+		
+        return getPattern(pattern) == getPattern(strs)
+	}
+	
+	private func getPattern(_ strs: [String]) -> String {
+	    var dict: [String : Int] = [:]
+	    var lastValue = 0
+	    
+	    strs.forEach {
+	        if dict[$0] == nil {
+	            lastValue += 1
+	            dict[$0] = lastValue
+	        }
+	    }
+	    
+	    return strs.reduce("") { $0 + String(dict[$1]!) }
+	}
+}
 ```
 </p></details>
 
