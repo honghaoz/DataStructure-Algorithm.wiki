@@ -417,7 +417,7 @@ Given s = "Hello World",
 return 5.
 ```
 
-<details><summary>Spilt by " ", get last count</summary><p>
+<details><summary>Split by " ", get last count</summary><p>
 ```swift
 // Swift
 class Solution {
