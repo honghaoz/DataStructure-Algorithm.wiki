@@ -22,7 +22,7 @@
 18 | ✅ | [Text Justification](#text-justification)| Hard
 19 | ⛔️ | [Reverse Words in a String](#reverse-words-in-a-string) | Medium
 20 | ✅ | [Reverse Words in a String II](#reverse-words-in-a-string-ii) | Medium
-21 | ⛔️ | [Add Strings](#add-strings) | Easy
+21 | ✅ | [Add Strings](#add-strings) | Easy
 22 | ⛔️ | [Multiply Strings](#multiply-strings) | Medium
 
 
@@ -1367,14 +1367,100 @@ public class Solution {
 
 *****************************************************************************************************************
 #### [Add Strings](https://leetcode.com/problems/add-strings/)
-> 
+> Given two non-negative numbers num1 and num2 represented as string, return the sum of num1 and num2.
 
-<details><summary>Solution Summary</summary><p>
+> Note:
+- The length of both num1 and num2 is < 5100.
+- Both num1 and num2 contains only digits 0-9.
+- Both num1 and num2 does not contain any leading zero.
+- You must not use any built-in BigInteger library or convert the inputs to integer directly.
+
+<details><summary>Exceed Int limit solution</summary><p>
 ```swift
 // Swift
+// This can exceed limit of integer
+class Solution {
+    func addStrings(_ num1: String, _ num2: String) -> String {
+        return (num1.integerValue + num2.integerValue).stringValue ?? ""
+    }
+}
+
+extension String {
+    var integerValue: Int {
+        let chars = Array(self.characters.reversed())
+        var res = 0
+        for i in stride(from: chars.count - 1, to: -1, by: -1) {
+            let digit = Int(String(chars[i]))!
+            res = res * 10 + digit
+        }
+        return res
+    }
+}
+
+extension Int {
+    var stringValue: String? {
+        var reversedString = ""
+        var num = self
+        while num > 0 {
+            let digit = num % 10
+            reversedString += "\(digit)"
+            num /= 10
+        }
+        if reversedString.isEmpty {
+            return "0"
+        }
+        return String(reversedString.characters.reversed())
+    }
+}
 ```
 </p></details>
 
+<details><summary>Process each char and use carry to calculate sum</summary><p>
+```swift
+// Swift
+class Solution {
+    func addStrings(_ num1: String, _ num2: String) -> String {
+        let num1 = Array(num1.characters.reversed())
+        let num2 = Array(num2.characters.reversed())
+        
+        var res = ""
+        var carry = 0
+        
+        var i = 0
+        while i < num1.count && i < num2.count {
+            let sum = Int(String(num1[i]))! + Int(String(num2[i]))! + carry
+            let digit = sum % 10
+            res += "\(digit)"
+            
+            carry = sum / 10
+            i += 1
+        }
+        
+        let num: [Character]
+        if i < num1.count {
+            num = num1
+        } else {
+            num = num2
+        }
+        
+        while i < num.count {
+            let sum = Int(String(num[i]))! + carry
+            let digit = sum % 10
+            res += "\(digit)"
+            
+            carry = sum / 10
+            i += 1
+        }
+        
+        if carry > 0 {
+            res += "\(carry)"
+        }
+        
+        return String(res.characters.reversed())
+    }
+}
+```
+</p></details>
 
 *****************************************************************************************************************
 #### [Multiply Strings](https://leetcode.com/problems/multiply-strings/)
