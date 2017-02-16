@@ -1007,7 +1007,7 @@ Your function should return length = 2, with the first two elements of nums bein
 ```swift
 class Solution {
     func removeElement(_ nums: inout [Int], _ val: Int) -> Int {
-        guard nums.count > 0 else { return 0 }
+        // guard nums.count > 0 else { return 0 }
         var lastNonValueIndex = -1
         for i in 0..<nums.count {
             let num = nums[i]
