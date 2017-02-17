@@ -339,6 +339,26 @@ Given s = "hello", return "olleh".
 // Swift
 class Solution {
     func reverseString(_ s: String) -> String {
+         var s = Array(s.characters)
+         if s.count == 0 {
+             return ""
+         }
+         
+         var i = 0
+         var j = s.count - 1
+         while i < j {
+             (s[i], s[j]) = (s[j], s[i])
+             i += 1
+             j -= 1
+         }
+         return String(s)
+    }
+}
+
+```swift
+// Swift
+class Solution {
+    func reverseString(_ s: String) -> String {
         var s = [Character](s.characters)
 		for i in 0..<s.count / 2 {
 			(s[i], s[s.count - 1 - i]) = (s[s.count - 1 - i], s[i])
