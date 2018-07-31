@@ -207,6 +207,7 @@ class Solution {
 
 
 <details><summary>Use dictionary</summary><p>
+
 ```swift
 // Use a dictionary to record num frequency
 class Solution {
@@ -357,6 +358,7 @@ int main (int argc, const char * argv[])
 > Given an integer array of size n, find all elements that appear more than ⌊ n/3 ⌋ times. The algorithm should run in linear time and in O(1) space.
 
 <details><summary>Use 2 Count</summary><p>
+
 ```swift
 // Since there are at most 2 major elements, use two `count`s and `major`s to record majors, and needs to verify those potential majors are actually majors. 
 class Solution {
@@ -428,6 +430,7 @@ Given nums1 = [1, 2, 2, 1], nums2 = [2, 2], return [2].
 > - The result can be in any order.
 
 <details><summary>Use Set</summary><p>
+
 ```swift
 class Solution {
     func intersection(_ nums1: [Int], _ nums2: [Int]) -> [Int] {
@@ -486,6 +489,7 @@ int main(int argc, const char * argv[]) {
 </p></details>
 
 <details><summary>Set Intersection</summary><p>
+
 ```swift
 class Solution {
     func intersection(_ nums1: [Int], _ nums2: [Int]) -> [Int] {
@@ -552,6 +556,7 @@ Given nums1 = [1, 2, 2, 1], nums2 = [2, 2], return [2, 2].
 > - What if elements of nums2 are stored on disk, and the memory is limited such that you cannot load all elements into the memory at once?
 
 <details><summary>Iterate two arrays, remove both if equal</summary><p>
+
 ```swift
 class Solution {
     func intersect(_ nums1: [Int], _ nums2: [Int]) -> [Int] {
@@ -580,6 +585,7 @@ class Solution {
 </p></details>
 
 <details><summary>Sort then use two pointers to check</summary><p>
+
 ```swift
 class Solution {
     func intersect(_ nums1: [Int], _ nums2: [Int]) -> [Int] {
@@ -619,6 +625,7 @@ class Solution {
 > Given an array of integers, find if the array contains any duplicates. Your function should return true if any value appears at least twice in the array, and it should return false if every element is distinct.
 
 <details><summary>Use dictionary to check</summary><p>
+
 ```swift
 class Solution {
     func containsDuplicate(_ nums: [Int]) -> Bool {
@@ -675,6 +682,7 @@ int main(int argc, const char * argv[]) {
 </p></details>
 
 <details><summary>Compare set.count with array.count</summary><p>
+
 ```swift
 class Solution {
     func containsDuplicate(_ nums: [Int]) -> Bool {
@@ -718,6 +726,7 @@ int main(int argc, const char * argv[]) {
 > Given an array of integers and an integer k, find out whether there are two distinct indices i and j in the array such that nums[i] = nums[j] and the difference between i and j is at most k.
 
 <details><summary>Use a dictionary to record last index</summary><p>
+
 ```swift
 class Solution {
     func containsNearbyDuplicate(_ nums: [Int], _ k: Int) -> Bool {
@@ -800,6 +809,7 @@ Your function should return length = 2, with the first two elements of nums bein
 ```
 
 <details><summary>Use `lastIndex` to check</summary><p>
+
 ```swift
 class Solution {
     func removeDuplicates(_ nums: inout [Int]) -> Int {
@@ -868,6 +878,7 @@ Your function should return length = 5, with the first five elements of nums bei
 ```
 
 <details><summary>Use two indices to record, just compare first index with current num</summary><p>
+
 ```swift
 class Solution {
     func removeDuplicates(_ nums: inout [Int]) -> Int {
@@ -928,6 +939,7 @@ For example, given nums = [0, 1, 0, 3, 12], after calling your function, nums sh
 > - Minimize the total number of operations.
 
 <details><summary>Use last non zero index</summary><p>
+
 ```swift
 class Solution {
     func moveZeroes(_ nums: inout [Int]) {
@@ -1004,6 +1016,7 @@ Your function should return length = 2, with the first two elements of nums bein
 > - What happens when the elements to remove are rare?
 
 <details><summary>Like remove zero</summary><p>
+
 ```swift
 class Solution {
     func removeElement(_ nums: inout [Int], _ val: Int) -> Int {
@@ -1044,6 +1057,7 @@ return [0, 1].
 > The return format had been changed to zero-based indices. Please read the above updated description carefully.
 
 <details><summary>Use dictionary to store number->index, find target index</summary><p>
+
 ```swift
 class Solution {
     func twoSum(_ nums: [Int], _ target: Int) -> [Int] {
@@ -1101,6 +1115,7 @@ A solution set is:
 ```
 
 <details><summary>Iterate from 0 to count - 1, use two pointers to find results, skip if equals</summary><p>
+
 ```swift
 class Solution {
     func threeSum(_ nums: [Int]) -> [[Int]] {
@@ -1212,6 +1227,7 @@ The sum that is closest to the target is 2. (-1 + 2 + 1 = 2).
 
 
 <details><summary>Iterate and use two pointers, make sure set initial result</summary><p>
+
 ```swift
 class Solution {
     func threeSumClosest(_ nums: [Int], _ target: Int) -> Int {
@@ -1284,6 +1300,7 @@ A solution set is:
 ```
 
 <details><summary>One extra iteration on 3Sum</summary><p>
+
 ```swift
 class Solution {
     func fourSum(_ nums: [Int], _ target: Int) -> [[Int]] {
@@ -1348,6 +1365,7 @@ Given word1 = "makes", word2 = "coding", return 1.
 > **Note**: You may assume that word1 does not equal to word2, and word1 and word2 are both in the list.
 
 <details><summary>Use to indices to record last appeared index, record min distance</summary><p>
+
 ```swift
 class Solution {
     func shortestDistance(_ words: [String], _ word1: String, _ word2: String) -> Int {
@@ -1414,6 +1432,7 @@ Given word1 = "makes", word2 = "coding", return 1.
 > You may assume that word1 does not equal to word2, and word1 and word2 are both in the list.
 
 <details><summary>Use a hash map to store indices for words, calculate the minimum distance from two arrays using two pointers</summary><p>
+
 ```swift
 // TODO
 ```
@@ -1440,6 +1459,7 @@ Given word1 = "makes", word2 = "makes", return 3.
 You may assume word1 and word2 are both in the list.
 
 <details><summary>Same process for word1 == word2, if equals, use extra `lastChanged` variable to help alternately updating index1 and index2 (用一个辅助变量记录上一次更改过的index，来交替update index)</summary><p>
+
 ```swift
 class Solution {
     func shortestWordDistance(_ words: [String], _ word1: String, _ word2: String) -> Int {
@@ -1510,6 +1530,7 @@ return 2. (because the subarray [-1, 2] sums to 1 and is the longest)
 > Can you do it in O(n) time?
 
 <details><summary>Use Sum Dictionary</summary><p>
+
 ```swift
 class Solution {
     func maxSubArrayLen(_ nums: [Int], _ k: Int) -> Int {
@@ -1574,6 +1595,7 @@ For example, given [1,2,3,4], return [24,12,8,6].
 > Could you solve it with constant space complexity? (Note: The output array does not count as extra space for the purpose of space complexity analysis.)
 
 <details><summary>Use two product dictionary (similar to sum dictionary), one from left to right, another from right to left.</summary><p>
+
 ```swift
 class Solution {
     func productExceptSelf(_ nums: [Int]) -> [Int] {
@@ -1617,6 +1639,7 @@ Try to come up as many solutions as you can, there are at least 3 different ways
 > Related problem: [Reverse Words in a String II](https://github.com/honghaoz/CrackingTheCodingInterview/wiki/String#reverse-words-in-a-string-ii)
 
 <details><summary>Use swift array slice</summary><p>
+
 ```swift
 class Solution {
     func rotate(_ nums: inout [Int], _ k: Int) {
@@ -1632,6 +1655,7 @@ class Solution {
 </p></details>
 
 <details><summary>Rotate each segments, then rotate the whole segment</summary><p>
+
 ```swift
 // Swift
 class Solution {
@@ -1745,6 +1769,7 @@ You should return [1,2,3,6,9,8,7,4,5].
 ```
 
 <details><summary>Straightforward way, use four directions</summary><p>
+
 ```swift
 class Solution {
     func spiralOrder(_ matrix: [[Int]]) -> [Int] {
@@ -1888,6 +1913,7 @@ class Solution {
 A valid Sudoku board (partially filled) is not necessarily solvable. Only the filled cells need to be validated.
 
 <details><summary>Straightforward way, check row/column/block</summary><p>
+
 ```swift
 class Solution {
     func isValidSudoku(_ board: [[Character]]) -> Bool {
@@ -1969,6 +1995,7 @@ class Solution {
 - Could you devise a constant space solution?
 
 <details><summary>Use first row and first col to record zeroes, also need to check whether the first row/col already has zero</summary><p>
+
 ```swift
 class Solution {
     func setZeroes(_ matrix: inout [[Int]]) {
@@ -2068,6 +2095,7 @@ Inputs are in the left-hand column and its corresponding outputs are in the righ
 ```
 
 <details><summary>A solution needs to be memorized</summary><p>
+
 ```swift
 class Solution {
     func nextPermutation(_ nums: inout [Int]) {
@@ -2125,6 +2153,7 @@ class Solution {
 The solution is guaranteed to be unique.
 
 <details><summary>A solution needs to be memorized</summary><p>
+
 ```swift
 class Solution {
     func canCompleteCircuit(_ gas: [Int], _ cost: [Int]) -> Int {
@@ -2188,6 +2217,7 @@ Could you solve it in linear time?
 - Remove redundant elements and the queue should store only elements that need to be considered.
 
 <details><summary>A solution needs to be memorized</summary><p>
+
 ```swift
 class Solution {
     func maxSlidingWindow(_ nums: [Int], _ k: Int) -> [Int] {
@@ -2234,6 +2264,7 @@ The longest consecutive elements sequence is [1, 2, 3, 4]. Return its length: 4.
 > Your algorithm should run in O(n) complexity.
 
 <details><summary>For each num, expand to left and to right. Use a hash to help</summary><p>
+
 ```swift
 class Solution {
     // Basic idea is use a hash to record whether the num is checked
