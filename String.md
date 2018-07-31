@@ -1,6 +1,6 @@
 ## String [1/1]
 
- # | ✥ | Title | Difficulty 
+ `#` | ✥ | Title | Difficulty 
 :-:|:-:| :---- | :--------: 
 1 | ✅ | [Valid Palindrome](#valid-palindrome) | Easy
 2 | ✅ | [Count and Say](#count-and-say)| Easy
