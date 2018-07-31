@@ -1,6 +1,6 @@
 ## Array [24/30]
 
- # | ✥ | Title | Difficulty 
+ `#` | ✥ | Title | Difficulty 
 :-:|:-:| :---- | :--------: 
 1 | ✅ | [Summary Ranges](#summary-ranges) | Medium
 2 | ✅ | [Majority Element](#majority-element)| Easy
